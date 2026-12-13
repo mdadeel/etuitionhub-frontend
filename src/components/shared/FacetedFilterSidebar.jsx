@@ -49,7 +49,7 @@ const FacetedFilterSidebar = ({
     <aside
       className={cn(
         "lg:col-span-1 h-full",
-        "fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs lg:relative lg:inset-auto lg:z-auto lg:bg-transparent transition-opacity duration-200",
+        "fixed inset-0 z-[110] bg-black/60 backdrop-blur-xs lg:relative lg:inset-auto lg:z-auto lg:bg-transparent transition-opacity duration-200",
         isOpen
           ? "opacity-100 pointer-events-auto"
           : "opacity-0 pointer-events-none lg:opacity-100 lg:pointer-events-auto",
@@ -66,13 +66,13 @@ const FacetedFilterSidebar = ({
     >
       <div
         className={cn(
-          "bg-card w-full max-w-none h-[88vh] absolute bottom-0 lg:h-full p-5 lg:p-4 lg:rounded-xl lg:border lg:border-border lg:w-full lg:shadow-xs transition-transform duration-300 rounded-t-2xl lg:rounded-xl overflow-y-auto custom-scrollbar flex flex-col justify-between",
+          "bg-card w-full max-w-none h-[88dvh] max-h-[88dvh] absolute bottom-0 lg:h-full lg:max-h-none p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] lg:p-4 lg:rounded-xl lg:border lg:border-border lg:w-full lg:shadow-xs transition-transform duration-300 rounded-t-2xl lg:rounded-xl overflow-hidden lg:overflow-y-auto custom-scrollbar flex flex-col justify-between",
           isOpen
             ? "translate-y-0"
             : "translate-y-full lg:translate-y-0"
         )}
       >
-        <div>
+        <div className="flex flex-col flex-1 min-h-0">
           {/* Mobile Handle & Header */}
           <div className="w-10 h-1 bg-muted-foreground/30 rounded-full mx-auto mb-4 lg:hidden" />
           
@@ -115,13 +115,13 @@ const FacetedFilterSidebar = ({
           </div>
 
           {/* Filter Body Controls */}
-          <div className="space-y-4">
+          <div className="space-y-4 flex-1 min-h-0 overflow-y-auto lg:overflow-visible pr-1 lg:pr-0 custom-scrollbar">
             {children}
           </div>
         </div>
 
         {/* Mobile Action Footer */}
-        <div className="pt-4 border-t border-border mt-6 space-y-2 lg:hidden">
+        <div className="shrink-0 pt-4 border-t border-border mt-3 space-y-2 lg:hidden">
           {activeCount > 0 && onClearAll && (
             <Button
               variant="outline"

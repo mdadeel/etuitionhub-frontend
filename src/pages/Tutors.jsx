@@ -27,18 +27,36 @@ import { TutorCardGridSkeleton } from "@/components/shared/skeletons";
 import { Button } from "@/components/ui/button";
 import toast from "react-hot-toast";
 
+const CURRICULUM_OPTIONS = [
+  { value: "all", label: "All Curricula" },
+  { value: "bangla", label: "Bangla Medium (NCTB)" },
+  { value: "english_version", label: "English Version" },
+  { value: "cambridge", label: "Cambridge (O/A Level)" },
+  { value: "edexcel", label: "Edexcel (O/A Level)" },
+  { value: "olevel", label: "O-Level" },
+  { value: "alevel", label: "A-Level" },
+  { value: "ib", label: "IB (International Baccalaureate)" },
+  { value: "admission", label: "Admission Prep" },
+];
+
+const CURRICULUM_LABELS = Object.fromEntries(CURRICULUM_OPTIONS.map((o) => [o.value, o.label]));
+
 const Tutors = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { t } = useTranslation();
   const [savedTutorIds, setSavedTutorIds] = useState(new Set());
   const { user } = useAuth();
-  const [sortBy, setSortBy] = useState("ratings");
-  const [selectedSubjects, setSelectedSubjects] = useState([]);
-  const [selectedArea, setSelectedArea] = useState("All");
-  const [selectedLanguage, setSelectedLanguage] = useState("all");
-  const [selectedGender, setSelectedGender] = useState("all");
-  const [selectedMinSalary, setSelectedMinSalary] = useState(1000);
-  const [selectedMaxSalary, setSelectedMaxSalary] = useState(20000);
+  const [sortBy, setSortBy] = useState(() => searchParams.get("sort") || "ratings");
+  const [selectedSubjects, setSelectedSubjects] = useState(() => {
+    const subject = searchParams.get("subject") || searchParams.get("subjects");
+    return subject ? subject.split(",").filter(Boolean) : [];
+  });
+  const [selectedArea, setSelectedArea] = useState(() => searchParams.get("area") || "All");
+  const [selectedLanguage, setSelectedLanguage] = useState(() => searchParams.get("lang") || "all");
+  const [selectedGender, setSelectedGender] = useState(() => searchParams.get("gender") || "all");
+  const [selectedCurriculum, setSelectedCurriculum] = useState(() => (searchParams.get("curriculum") || "all").toLowerCase());
+  const [selectedMinSalary, setSelectedMinSalary] = useState(() => parseInt(searchParams.get("minSalary"), 10) || 1000);
+  const [selectedMaxSalary, setSelectedMaxSalary] = useState(() => parseInt(searchParams.get("maxSalary"), 10) || 20000);
   const searchQuery = searchParams.get("q") || "";
   const [localSearch, setLocalSearch] = useState(searchQuery);
   const debouncedSearch = useDebouncedValue(localSearch, 300);
@@ -57,10 +75,11 @@ const Tutors = () => {
     ...(selectedArea !== "All" ? { location: selectedArea } : {}),
     ...(selectedLanguage !== "all" && selectedLanguage !== "All" ? { language: selectedLanguage } : {}),
     ...(selectedGender && selectedGender !== "all" ? { gender: selectedGender } : {}),
+    ...(selectedCurriculum && selectedCurriculum !== "all" ? { curriculum: selectedCurriculum } : {}),
     ...(selectedMinSalary !== 1000 ? { minPrice: selectedMinSalary } : {}),
     ...(selectedMaxSalary !== 20000 ? { maxPrice: selectedMaxSalary } : {}),
     ...(sortBy ? { sort: sortBy } : {}),
-  }), [debouncedSearch, selectedSubjects, selectedArea, selectedLanguage, selectedGender, selectedMinSalary, selectedMaxSalary, sortBy]);
+  }), [debouncedSearch, selectedSubjects, selectedArea, selectedLanguage, selectedGender, selectedCurriculum, selectedMinSalary, selectedMaxSalary, sortBy]);
 
   const {
     data: tutorsInfiniteData,
@@ -159,6 +178,7 @@ const Tutors = () => {
     if (selectedLanguage && selectedLanguage !== "all")
       params.lang = selectedLanguage;
     if (selectedGender && selectedGender !== "all") params.gender = selectedGender;
+    if (selectedCurriculum && selectedCurriculum !== "all") params.curriculum = selectedCurriculum;
     if (selectedMinSalary && selectedMinSalary !== 1000) params.minSalary = selectedMinSalary;
     if (selectedMaxSalary && selectedMaxSalary !== 20000) params.maxSalary = selectedMaxSalary;
     if (sortBy && sortBy !== "ratings") params.sort = sortBy;
@@ -169,30 +189,12 @@ const Tutors = () => {
     selectedArea,
     selectedLanguage,
     selectedGender,
+    selectedCurriculum,
     selectedMinSalary,
     selectedMaxSalary,
     sortBy,
     setSearchParams,
   ]);
-
-  // Restore filters from URL on mount
-  useEffect(() => {
-    const subject = searchParams.get("subject") || searchParams.get("subjects");
-    const area = searchParams.get("area");
-    const lang = searchParams.get("lang");
-    const gender = searchParams.get("gender");
-    const minSalary = searchParams.get("minSalary");
-    const maxSalary = searchParams.get("maxSalary");
-    const sort = searchParams.get("sort");
-    if (subject) setSelectedSubjects(subject.split(","));
-    if (area) setSelectedArea(area);
-    if (lang) setSelectedLanguage(lang);
-    if (gender) setSelectedGender(gender);
-    if (minSalary) setSelectedMinSalary(parseInt(minSalary));
-    if (maxSalary) setSelectedMaxSalary(parseInt(maxSalary));
-    if (sort) setSortBy(sort);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
 
   // (fetch effect removed — data comes from useTutorsInfiniteQuery above)
@@ -238,6 +240,7 @@ const Tutors = () => {
     setSelectedArea("All");
     setSelectedLanguage("all");
     setSelectedGender("all");
+    setSelectedCurriculum("all");
     setSelectedMinSalary(1000);
     setSelectedMaxSalary(20000);
   };
@@ -250,6 +253,13 @@ const Tutors = () => {
 
   const activeFilters = useMemo(() => {
     const list = [];
+    if (selectedCurriculum && selectedCurriculum !== "all") {
+      list.push({
+        key: 'curriculum',
+        label: `Curriculum: ${CURRICULUM_LABELS[selectedCurriculum] || selectedCurriculum}`,
+        remove: () => setSelectedCurriculum("all"),
+      });
+    }
     if (selectedSubjects.length > 0) {
       selectedSubjects.forEach(sub => list.push({ key: `subject-${sub}`, label: sub, remove: () => toggleSubject(sub) }));
     }
@@ -266,7 +276,7 @@ const Tutors = () => {
       list.push({ key: 'query', label: `"${localSearch}"`, remove: () => setLocalSearch("") });
     }
     return list;
-  }, [selectedSubjects, selectedArea, selectedLanguage, selectedGender, localSearch]);
+  }, [selectedCurriculum, selectedSubjects, selectedArea, selectedLanguage, selectedGender, localSearch]);
 
   return (
     <div className="bg-background text-foreground lg:h-[calc(100vh-4rem)] flex flex-col overflow-hidden">
@@ -391,6 +401,13 @@ const Tutors = () => {
                 { value: "bangla", label: t('tutors.lang_bangla') },
                 { value: "both", label: t('tutors.lang_both') },
               ]}
+            />
+
+            <FilterSelect
+              label={t('tutors.curriculum_label', 'Curriculum')}
+              value={selectedCurriculum}
+              onValueChange={setSelectedCurriculum}
+              options={CURRICULUM_OPTIONS}
             />
 
             <FilterSelect

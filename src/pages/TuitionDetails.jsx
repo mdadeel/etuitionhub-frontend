@@ -309,7 +309,11 @@ const TuitionDetails = () => {
                             </h1>
 
                             <div className="flex flex-wrap items-center gap-2 mb-6">
-                                <span className="px-2 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full">Class {tuition.class_name}</span>
+                                {tuition.class_name && (
+                                    <span className="px-2 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full">
+                                        {/^class\b/i.test(tuition.class_name) ? tuition.class_name : `Class ${tuition.class_name}`}
+                                    </span>
+                                )}
                                 <StatusBadge status={tuition.status === 'approved' ? 'verified' : tuition.status || 'pending'} withDot size="sm" />
                                 {tuition.curriculum && (
                                     <span className="px-2 py-1 bg-muted text-foreground text-xs font-medium rounded-full capitalize">{tuition.curriculum.replace(/_/g, ' ')}</span>

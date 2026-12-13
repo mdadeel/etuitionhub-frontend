@@ -48,6 +48,8 @@ const FAQ = () => {
               {faqs.map((faq, idx) => (
                 <div key={idx} className="border border-border/30 rounded-xl overflow-hidden bg-card transition-all duration-300 hover:border-border/50">
                   <button
+                    type="button"
+                    aria-expanded={activeIndex === idx}
                     onClick={() => setActiveIndex(activeIndex === idx ? null : idx)}
                     className="w-full flex items-center justify-between p-4 md:p-5 text-left cursor-pointer"
                   >

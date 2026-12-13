@@ -616,7 +616,7 @@ const TutorDetails = () => {
         <LoginRequiredModal
           open={showLoginModal}
           onOpenChange={setShowLoginModal}
-          action={t('tutorDetails.save_this_tutor', 'hire or message this tutor')}
+          action={t('tutorDetails.hire_this_tutor', 'hire or message this tutor')}
         />
       </div>
     </>

@@ -180,8 +180,8 @@ const TutorEarningsPage = () => {
           {/* Results Comparison Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
             {/* eTuitionHub Box (Highlighted Winner) */}
-            <div className="relative rounded-2xl bg-gradient-to-b from-primary/10 to-primary/5 border-2 border-primary p-6 flex flex-col justify-between shadow-md">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold uppercase tracking-wider">
+            <div className="relative rounded-2xl bg-gradient-to-b from-primary/10 to-primary/5 border-2 border-primary pt-8 px-6 pb-6 flex flex-col justify-between shadow-md">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
                 eTuitionHub (Winner)
               </div>
               <div className="space-y-2">
@@ -371,6 +371,7 @@ const TutorEarningsPage = () => {
               >
                 <button
                   type="button"
+                  aria-expanded={isOpen}
                   onClick={() => setOpenFaq(isOpen ? null : index)}
                   className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-semibold text-sm text-foreground hover:text-primary transition-colors cursor-pointer"
                 >

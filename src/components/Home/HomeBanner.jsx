@@ -124,7 +124,7 @@ const handleSearch = (e) => {
                                 <button
                                     type="button"
                                     onClick={() => setGuaranteeOpen(true)}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-success/10 hover:bg-success/20 text-success border border-success/20 transition-all cursor-pointer active:scale-95"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-success/10 hover:bg-success/20 text-success border border-success/20 transition-all cursor-pointer active:scale-95 whitespace-nowrap"
                                 >
                                     <ShieldCheck size={14} />
                                     <span>{t('homeBanner.guarantee_pill', '100% Parent Guarantee · Free Demo · Secure Payments')}</span>
@@ -163,7 +163,7 @@ const handleSearch = (e) => {
 
                         {/* Search Block */}
                         <div>
-                            <Card className="p-6 bg-card border-border shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-xl overflow-visible">
+                            <Card className="p-6 bg-card text-card-foreground border-border shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-xl overflow-visible">
                                 <div className="flex items-center gap-2 mb-4 text-xs font-semibold text-muted-foreground">
                                     {liveCount > 0 ? (
                                         <>
@@ -219,7 +219,7 @@ const handleSearch = (e) => {
                                         <Button 
                                             type="button"
                                             onClick={handleSearch}
-                                            className="bg-primary hover:bg-primary/90 h-10 px-6 font-bold shadow-lg shadow-primary/20 transition-all active:scale-95 rounded-xl"
+                                            className="bg-primary hover:bg-primary/90 h-10 px-6 font-bold shadow-lg shadow-primary/20 transition-all active:scale-95 rounded-xl whitespace-nowrap"
                                         >
                                             <Search className="size-4 mr-2" />
                                             <span>{t('homeBanner.search_btn')}</span>
@@ -245,7 +245,7 @@ const handleSearch = (e) => {
                                     <button
                                         type="button"
                                         onClick={() => setGuaranteeOpen(true)}
-                                        className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                                        className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
                                     >
                                         <ShieldCheck size={14} />
                                         <span>Parent Guarantee Policy &rarr;</span>
@@ -269,7 +269,7 @@ const handleSearch = (e) => {
                                     </span>
                                 </div>
 
-                                <div className="rounded-xl overflow-hidden bg-card border border-border shadow-md">
+                                <div className="rounded-xl overflow-hidden bg-card text-card-foreground border border-border shadow-md">
                                     <TutorCard tutor={tutors[currentIndex]} isBannerPreview={true} />
                                 </div>
 

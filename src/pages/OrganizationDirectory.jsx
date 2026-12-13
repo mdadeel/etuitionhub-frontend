@@ -13,7 +13,6 @@ import {
   X,
   ShieldCheck,
   ArrowUpDown,
-  ChevronDown,
   RotateCcw,
   GraduationCap,
 } from "lucide-react";
@@ -363,21 +362,18 @@ const OrganizationDirectory = () => {
                 <MapPin className="size-3.5 text-primary" />
                 <span>{t("common.division", "Division / Region")}</span>
               </label>
-              <div className="relative">
-                <select
-                  value={selectedDivision}
-                  onChange={(e) => setSelectedDivision(e.target.value)}
-                  className="w-full h-10 px-3 pr-8 bg-background border border-border rounded-xl text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer"
-                >
-                  <option value="">{t("common.all_divisions", "All Divisions")}</option>
-                  {BANGLADESH_DIVISIONS.map((div) => (
-                    <option key={div} value={div}>
-                      {div}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="size-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
-              </div>
+              <select
+                value={selectedDivision}
+                onChange={(e) => setSelectedDivision(e.target.value)}
+                className="w-full h-10 px-3 bg-background border border-border rounded-xl text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
+              >
+                <option value="">{t("common.all_divisions", "All Divisions")}</option>
+                {BANGLADESH_DIVISIONS.map((div) => (
+                  <option key={div} value={div}>
+                    {div}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {/* Filter 4: Verified Only Toggle */}
@@ -491,17 +487,18 @@ const OrganizationDirectory = () => {
                 </div>
 
                 {/* Styled Sort Dropdown */}
-                <div className="relative flex items-center shrink-0 w-full sm:w-auto justify-end">
-                  <ArrowUpDown className="size-3.5 absolute left-3 text-muted-foreground pointer-events-none" />
-                  <select
-                    value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value)}
-                    className="h-9 pl-8 pr-8 bg-background border border-border rounded-xl text-xs font-semibold text-foreground hover:border-border/80 focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer transition-all shadow-xs"
-                  >
-                    <option value="newest">{t("sort.newest_first", "Newest First")}</option>
-                    <option value="popular">{t("sort.most_popular", "Most Popular")}</option>
-                  </select>
-                  <ChevronDown className="size-3 absolute right-2.5 text-muted-foreground pointer-events-none" />
+                <div className="flex items-center shrink-0 w-full sm:w-auto justify-end">
+                  <div className="relative inline-flex items-center">
+                    <ArrowUpDown className="size-3.5 absolute left-3 text-muted-foreground pointer-events-none" />
+                    <select
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value)}
+                      className="h-9 pl-8 pr-3 bg-background border border-border rounded-xl text-xs font-semibold text-foreground hover:border-border/80 focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer transition-all shadow-xs"
+                    >
+                      <option value="newest">{t("sort.newest_first", "Newest First")}</option>
+                      <option value="popular">{t("sort.most_popular", "Most Popular")}</option>
+                    </select>
+                  </div>
                 </div>
               </div>
 

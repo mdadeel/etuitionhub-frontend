@@ -5,9 +5,12 @@ import { MOCK_TUTORS, MOCK_TUTOR_FILTER_OPTIONS } from '../../data/mockData';
 const isDefaultFilters = (filters = {}) => {
     return !filters.q && 
         (!filters.subject || filters.subject.length === 0) &&
+        (!filters.curriculum || filters.curriculum === 'all') &&
         (!filters.location || filters.location === 'All') &&
         (!filters.language || filters.language === 'all' || filters.language === 'All') &&
-        (!filters.gender || filters.gender === 'all');
+        (!filters.gender || filters.gender === 'all') &&
+        !filters.minPrice &&
+        !filters.maxPrice;
 };
 
 // Batch 4a: cached, cancellable tutors listing with paginated append.

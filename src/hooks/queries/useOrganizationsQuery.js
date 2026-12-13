@@ -11,7 +11,13 @@ const buildParams = (filters = {}) => {
 };
 
 const isDefaultFilters = (filters = {}) => {
-    return !filters.search && (!filters.category || filters.category === 'all') && (!filters.division || filters.division === 'all');
+    return !filters.search
+        && (!filters.type || filters.type === 'all')
+        && (!filters.category || filters.category === 'all')
+        && (!filters.district || filters.district === 'all')
+        && (!filters.division || filters.division === 'all')
+        && !filters.verified
+        && (!filters.sort || filters.sort === 'newest');
 };
 
 // Batch 4a: cached, cancellable organization directory listing.

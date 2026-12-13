@@ -117,7 +117,8 @@ body {
   }
 
   /* Dark mode - deep navy, premium contrast */
-  .dark {
+  .dark,
+  [data-theme="dark"] {
     /* Deep Navy Infrastructure - #081225 */
     --background: 222 47% 6%;
     --foreground: 210 40% 98%;
