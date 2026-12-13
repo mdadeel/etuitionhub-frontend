@@ -18,20 +18,6 @@ export function usePendingVerificationsQuery() {
   });
 }
 
-// Fetch admin tutors (pending vs approved tabs)
-export function useAdminTutorsModerationQuery(tab = 'pending') {
-  return useQuery({
-    queryKey: ['admin', 'tutors', 'moderation', tab],
-    queryFn: async ({ signal }) => {
-      const endpoint = tab === 'pending' ? '/api/admin/tutors/pending' : '/api/admin/tutors/approved';
-      const res = await api.get(endpoint, { signal });
-      return res.data?.data || [];
-    },
-    staleTime: 60 * 1000,
-    placeholderData: keepPreviousData,
-  });
-}
-
 // Fetch all tutors for AdminTutors table
 export function useAdminTutorsQuery() {
   return useQuery({
@@ -41,24 +27,6 @@ export function useAdminTutorsQuery() {
       return res.data?.data || [];
     },
     staleTime: 60 * 1000,
-    placeholderData: keepPreviousData,
-  });
-}
-
-// Fetch users list for DashUsers
-export function useDashUsersQuery({ page = 1, search = '', roleFilter = '', locationFilter = null }) {
-  return useQuery({
-    queryKey: ['admin', 'users', { page, search, roleFilter, locationFilter }],
-    queryFn: async ({ signal }) => {
-      const params = { page };
-      if (search) params.search = search;
-      if (roleFilter) params.role = roleFilter;
-      if (locationFilter) params.location = locationFilter;
-
-      const res = await api.get('/api/users', { params, signal });
-      return res.data;
-    },
-    staleTime: 30 * 1000,
     placeholderData: keepPreviousData,
   });
 }

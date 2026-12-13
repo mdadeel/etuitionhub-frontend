@@ -79,9 +79,4 @@ const useChatSocket = (user, dbUser, fetchConversations) => {
     return { socket, socketRef, onlineUsers, typingUsers };
 };
 
-export const reconnectChatSocket = () => {
-    const s = getSocket();
-    if (s) s.connect();
-};
-
 export default useChatSocket;

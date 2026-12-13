@@ -203,29 +203,6 @@ export function tuitionJobPostingJsonLd(tuition) {
 }
 
 /**
- * EducationalOrganization schema — for coaching centers and schools.
- * @param {Object} org
- */
-export function organizationDetailsJsonLd(org) {
-    if (!org || !org.name) return null;
-    const orgUrl = `${SITE_URL}/organizations/${org.slug || org._id}`;
-
-    return {
-        "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        name: org.name,
-        url: orgUrl,
-        logo: org.profile?.logo || `${SITE_URL}/og-image.png`,
-        description: org.profile?.description || `${org.name} educational campus on eTuitionBD.`,
-        address: {
-            "@type": "PostalAddress",
-            addressLocality: org.district || org.division || "Dhaka",
-            addressCountry: "BD",
-        },
-    };
-}
-
-/**
  * Serialize a JSON-LD object to a <script> tag string.
  * Returns an object with safe __html string (never null to prevent TypeError).
  */

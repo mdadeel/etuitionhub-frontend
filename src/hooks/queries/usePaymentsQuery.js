@@ -10,21 +10,6 @@ const buildParams = (params = {}) => {
 };
 
 /**
- * Fetches the current user's own payments list.
- * Auto-refreshes when a payment:approved / payment:rejected socket event
- * lands (useSocketEvents invalidates the `['payments']` key).
- */
-export const useMyPaymentsQuery = (params = {}) =>
-    useQuery({
-        queryKey: ['payments', 'me', params],
-        queryFn: async () => {
-            // Use a relative path; the api instance resolves the absolute URL.
-            const res = await api.get(`/api/payments/student/${encodeURIComponent(params.email || '')}?${buildParams(params)}`);
-            return res.data;
-        },
-    });
-
-/**
  * Admin payments dashboard — full list across all students/tutors.
  */
 export const useAllPaymentsQuery = (params = {}) =>

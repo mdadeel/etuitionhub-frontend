@@ -84,11 +84,5 @@ const useSocketEvents = () => {
     }, [user]);
 };
 
-export const reconnectSocket = () => {
-    if (socketRef) {
-        socketRef.connect();
-    }
-};
-
 export const getSocket = () => socketRef;
 export default useSocketEvents;
