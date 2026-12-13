@@ -26,7 +26,7 @@ import { trackEvent, trackPageView } from '../services/analytics';
 /**
  * Home — section order follows the retention story:
  * hero (what + trust) → coverage (we cover your board & city) →
- * how-it-works (what happens next) → tutors (proof) → tuition demand
+ * tutors (proof) → how-it-works (what happens next) → tuition demand
  * (two-sided marketplace) → verification ledger (why safe) → SafePay
  * (money safety) → AI teaser → real stats → real testimonials → FAQ → CTA.
  */
@@ -51,8 +51,8 @@ const Home = () => {
             </Helmet>
             <HomeBanner />
             <FeaturedCategories />
-            <HowItWorks />
             <PopularTutors />
+            <HowItWorks />
             <LatestTuitions />
             <WhyChooseUs />
             <SafetyPayments />
