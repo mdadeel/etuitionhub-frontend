@@ -15,6 +15,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import useAiStore from '../../store/aiStore';
 import aiService from '../../services/aiService';
 import AiAssistantLayout from '../../components/AiAssistant/AiAssistantLayout';
+import { hasPremiumAccess } from '../../components/AiAssistant/premiumAccess';
 import SubjectSelector from '../../components/AiAssistant/SubjectSelector';
 import { SUGGESTED_ACTIONS } from '../../components/AiAssistant/SuggestedActions';
 import ChatInput from '../../components/AiAssistant/ChatInput';
@@ -41,7 +42,8 @@ function formatRelative(dateLike) {
 export default function AiAssistantHome() {
     const { t } = useTranslation();
     const navigate = useNavigate();
-    const { user } = useAuth();
+    const { user, dbUser } = useAuth();
+    const canUseAi = hasPremiumAccess(dbUser);
     const subject = useAiStore((s) => s.subject);
     const [text, setText] = useState('');
 
@@ -50,6 +52,7 @@ export default function AiAssistantHome() {
     useQuery({
         queryKey: ['ai-usage'],
         queryFn: async () => { const d = await aiService.getUsage(); setUsage(d); return d; },
+        enabled: canUseAi,
         staleTime: 5 * 60 * 1000,
     });
 
@@ -57,6 +60,7 @@ export default function AiAssistantHome() {
     const { data: recentData } = useQuery({
         queryKey: ['ai-sessions-preview'],
         queryFn: () => aiService.listChatSessions({ limit: 5 }),
+        enabled: canUseAi,
         staleTime: 30_000,
     });
     // eslint-disable-next-line no-unused-vars

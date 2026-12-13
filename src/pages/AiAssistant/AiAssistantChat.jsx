@@ -18,6 +18,7 @@ import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Trash2 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import { hasPremiumAccess } from '../../components/AiAssistant/premiumAccess';
 import useAiStore from '../../store/aiStore';
 import aiService from '../../services/aiService';
 import { toast } from 'react-hot-toast';
@@ -32,7 +33,8 @@ export default function AiAssistantChat() {
     const navigate = useNavigate();
     const location = useLocation();
     const queryClient = useQueryClient();
-    const { user } = useAuth();
+    const { user, dbUser } = useAuth();
+    const canUseAi = hasPremiumAccess(dbUser);
     const subject = useAiStore((s) => s.subject);
     const setActiveSessionId = useAiStore((s) => s.setActiveSessionId);
     const attachmentFile = useAiStore((s) => s.attachmentFile);
@@ -77,6 +79,7 @@ export default function AiAssistantChat() {
     useQuery({
         queryKey: ['ai-usage'],
         queryFn: async () => { const d = await aiService.getUsage(); setUsage(d); return d; },
+        enabled: canUseAi,
         staleTime: 5 * 60 * 1000,
     });
 

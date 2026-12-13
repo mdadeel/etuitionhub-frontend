@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
+import { hasPremiumAccess } from '@/components/AiAssistant/premiumAccess';
 import { useAiStore } from '@/store/aiStore';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import aiService from '@/services/aiService';
@@ -71,7 +72,7 @@ const ModernSidebar = ({ className, isMobile = false, onCloseMobile }) => {
   const { data: recentData, isLoading: isLoadingChats } = useQuery({
     queryKey: ['recent-chats', user?.uid],
     queryFn: () => aiService.listChatSessions({ limit: 10 }),
-    enabled: !!user,
+    enabled: !!user && hasPremiumAccess(dbUser),
     staleTime: 5 * 60 * 1000, // 5 minutes cache
   });
 

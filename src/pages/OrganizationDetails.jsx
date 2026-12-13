@@ -457,9 +457,9 @@ const OrganizationDetails = () => {
                       <Sparkles size={15} className="text-primary" /> Campus Announcements
                     </h3>
                     <div className="space-y-3">
-                      {announcements.map((ann) => (
+                      {announcements.map((ann, idx) => (
                         <div
-                          key={ann._id}
+                          key={ann._id || idx}
                           className="p-3.5 rounded-xl border border-border bg-muted/20 space-y-1"
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -557,9 +557,9 @@ const OrganizationDetails = () => {
                   </Card>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {courses.map((course) => (
+                    {courses.map((course, idx) => (
                       <Card
-                        key={course._id}
+                        key={course._id || course.code || idx}
                         className="p-5 border border-border hover:border-primary/40 transition-colors flex flex-col justify-between"
                       >
                         <div>
@@ -648,9 +648,9 @@ const OrganizationDetails = () => {
                   </Card>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {faculty.map((teacher) => (
+                    {faculty.map((teacher, idx) => (
                       <Card
-                        key={teacher._id}
+                        key={teacher._id || idx}
                         className="p-4 border border-border flex items-start gap-3.5"
                       >
                         <div className="size-12 rounded-xl bg-muted border border-border flex items-center justify-center shrink-0 overflow-hidden">
@@ -776,9 +776,9 @@ const OrganizationDetails = () => {
                   </Card>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {scholarships.map((sch) => (
+                    {scholarships.map((sch, idx) => (
                       <Card
-                        key={sch._id}
+                        key={sch._id || idx}
                         className="p-5 border border-primary/20 bg-primary/5 space-y-3"
                       >
                         <div className="flex items-start justify-between gap-2">

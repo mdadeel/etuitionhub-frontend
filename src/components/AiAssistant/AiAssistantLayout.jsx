@@ -16,10 +16,22 @@ export default function AiAssistantLayout({ children, showBack = false, rightSlo
     const { dbUser, loading } = useAuth();
     const blocked = !loading && !hasPremiumAccess(dbUser);
     const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+    const shellClass = cn('flex w-full bg-background overflow-hidden fixed top-14 md:top-16 inset-x-0 bottom-0 gap-1 pb-[env(safe-area-inset-bottom,0)]', className);
+
+    if (loading) {
+        return <div className={cn(shellClass, 'items-center justify-center')} />;
+    }
+
+    if (blocked) {
+        return (
+            <div className={shellClass}>
+                <PremiumGate />
+            </div>
+        );
+    }
 
     return (
-        <div className={cn('flex w-full bg-background overflow-hidden fixed top-14 md:top-16 inset-x-0 bottom-0 gap-1 pb-[env(safe-area-inset-bottom,0)]', className)}>
-            {blocked && <PremiumGate />}
+        <div className={shellClass}>
             {/* Desktop Sidebar */}
             <ModernSidebar className="hidden lg:flex shrink-0 z-40" />
 

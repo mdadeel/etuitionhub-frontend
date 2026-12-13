@@ -182,8 +182,8 @@ const OrgAdmissionModal = ({ open, onClose, organization, selectedCourse, onSucc
                     className="w-full h-10 px-3 rounded-lg bg-background border border-border text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                   >
                     <option value="General Admission">General Batch Admission</option>
-                    {organization.courses.map((c) => (
-                      <option key={c._id} value={c.name}>
+                    {organization.courses.map((c, idx) => (
+                      <option key={c._id || c.name || idx} value={c.name}>
                         {c.name} {c.fees?.monthly ? `(৳${c.fees.monthly}/mo)` : ""}
                       </option>
                     ))}
