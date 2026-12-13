@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="etuition">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  </noscript>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="cxlWnw8VRwCVFtCCA2C6m3tkDlmFZsqyM-Ozt7Iri9o" />
+  <title>e-tuitionBD | Premium Private Education & Verified Tutors</title>
+  <meta name="description" content="Find the best verified private tutors in Bangladesh. Premium education, direct contact, and no middleman fees for students and parents." />
+  <meta property="og:title" content="e-tuitionBD | Premium Private Education" />
+  <meta property="og:description" content="Connect with verified tutors in Bangladesh directly. No agent fees, real results." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://e-tuitionhub.vercel.app" />
+  <meta property="og:image" content="https://e-tuitionhub.vercel.app/og-image.png" />
+  <script type="speculationrules">
+    {
+      "prerender": [
+        { "where": { "href_matches": "/tutors/*" }, "eagerness": "moderate" }
+      ]
+    }
+  </script>
+  <script>
+    // Auto-reload on stale chunk 404 after production deployments
+    window.addEventListener('error', function(e) {
+      var msg = (e && e.message) || '';
+      if (msg.indexOf('Failed to fetch dynamically imported module') !== -1 ||
+          msg.indexOf('Importing a module script failed') !== -1 ||
+          (e.target && e.target.tagName === 'SCRIPT' && e.target.src && e.target.src.indexOf('/assets/') !== -1)) {
+        var key = 'chunk_reload_' + (e.target ? e.target.src : 'mod');
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, '1');
+          window.location.reload();
+        }
+      }
+    }, true);
+  </script>
+  <script>
+    (function() {
+      try {
+        var storedTheme = localStorage.getItem('theme');
+        if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    // GA4 bootstrap — the measurement id comes from the backend's public
+    // GET /api/config (the frontend has NO environment variables). The same
+    // fetch result is cached on window.__ETUITION_CONFIG__ so the app's
+    // clientConfig loader reuses it instead of requesting /api/config twice.
+    // Fails silent: no config or no id → analytics simply stays a no-op.
+    (function () {
+      try {
+        var API_URL = '%MODE%' === 'development'
+          ? 'http://localhost:5000'
+          : 'https://etuitionhub-backend.vercel.app';
+        fetch(API_URL + '/api/config')
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (cfg) {
+            if (!cfg) return;
+            window.__ETUITION_CONFIG__ = cfg;
+            var id = cfg.gaMeasurementId || (cfg.firebase && cfg.firebase.measurementId);
+            if (!id || typeof window.gtag === 'function') return;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+            document.head.appendChild(s);
+            // send_page_view:false — the SPA's trackPageView() reports route changes.
+            window.gtag('config', id, { send_page_view: false });
+          })
+          .catch(function () { /* analytics unavailable — never block page render */ });
+
+        // Prefetch popular tutor data IN PARALLEL with /api/config so card
+        // data is in flight before React even parses. TanStack Query hydrates
+        // from window.__ETUITION_TUTORS__ on boot — cards render instantly.
+        fetch(API_URL + '/api/tutors?page=1&limit=4&sort=ratings')
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) { if (data) window.__ETUITION_TUTORS__ = data; })
+          .catch(function () { /* prefetch is optional — never block render */ });
+      } catch (e) { /* never block page render */ }
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/index.jsx"></script>
+</body>
+
+</html>

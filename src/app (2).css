@@ -1,0 +1,529 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* Fonts load via <link> in index.html (preconnect + display=swap) — no
+   render-blocking @import. The CSS @import was removed so the page paints
+   before the font network round-trip completes. */
+
+/* Color scheme for native form controls and scrollbars */
+:root {
+  color-scheme: light;
+}
+:root.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Mobile viewport height fix */
+.min-h-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+html,
+body {
+  scrollbar-gutter: auto;
+}
+
+/* Premium Human-Centered Design Tokens */
+@layer base {
+  :root {
+    /* Emil's custom easing curves */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* Light mode - warm, calm, institutional trust */
+    --background: 210 20% 97%;
+    --foreground: 215 25% 10%;
+
+    /* Elevated card: #FFFFFF */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 10%;
+
+    /* Royal Blue Primary (tuned for >= 4.5:1 WCAG AA contrast) */
+    --primary: 221 83% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Soft Blue Secondary */
+    --secondary: 221 40% 65%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Secondary surface: #EEF2F6 */
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 20% 40%;
+
+    /* Amber Gold Accent */
+    --accent: 38 95% 52%;
+    --accent-foreground: 215 25% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Soft border */
+    --border: 215 32% 88%;
+    --input: 215 32% 88%;
+    --ring: 221 83% 53%;
+
+    /* Restrained radius — components 0-4px, overlays/dialogs 0-6px */
+    --radius: 4px;
+
+    /* Success/Warning */
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+
+    /* Footer surface (dark, institutional) */
+    --footer: 222 47% 11%;
+    --footer-foreground: 210 40% 98%;
+
+    /* 2026 Messaging Redesign Variables */
+    --chat-sent: 221 83% 53%;
+    --chat-sent-foreground: 0 0% 100%;
+    --chat-received: 210 20% 94%; /* Light gray surface */
+    --chat-received-foreground: 215 25% 10%;
+    --chat-hover: 210 20% 90%;
+    --chat-border: 215 32% 88%;
+    --chat-muted: 215 20% 40%;
+
+    /* Refined Radius Tokens — components 0-4px, overlays 0-6px */
+    --radius-xs: 0px;
+    --radius-sm: 2px;
+    --radius-md: 4px;
+    --radius-lg: 6px;
+    --radius-xl: 6px;
+    --radius-2xl: 6px;
+
+    /* Refined Spacing Tokens */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+
+    /* Refined Shadows */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+
+    /* Animation Speeds — policy: 100-200ms micro-interactions */
+    --animation-fast: 100ms;
+    --animation-normal: 150ms;
+    --animation-slow: 200ms;
+  }
+
+  /* Dark mode - deep navy, premium contrast */
+  .dark {
+    /* Deep Navy Infrastructure - #081225 */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    /* Soft Navy - #0F172E */
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Royal Blue Primary */
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Soft Blue Secondary */
+    --secondary: 221 40% 65%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted neutrals */
+    --muted: 215 25% 14%;
+    --muted-foreground: 215 20% 75%;
+
+    /* Amber Gold Accent */
+    --accent: 38 95% 52%;
+    --accent-foreground: 222 47% 6%;
+
+    /* Destructive */
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Soft borders */
+    --border: 215 25% 18%;
+    --input: 215 25% 18%;
+    --ring: 221 83% 53%;
+
+    /* Success/Warning */
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+
+    /* Footer surface (dark, institutional) */
+    --footer: 222 47% 8%;
+    --footer-foreground: 210 40% 98%;
+
+    /* 2026 Messaging Redesign Variables */
+    --chat-sent: 221 83% 53%;
+    --chat-sent-foreground: 210 40% 98%;
+    --chat-received: 222 47% 8%; /* Dark mode deep navy card background */
+    --chat-received-foreground: 210 40% 98%;
+    --chat-hover: 215 25% 14%;
+    --chat-border: 215 25% 18%;
+    --chat-muted: 215 20% 60%;
+  }
+}
+
+    @layer utilities {
+      .scrollbar-none::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-none {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    }
+
+    @layer components {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+    font-family: 'Inter', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.011em;
+  }
+
+  /* Global Accessibility Focus States */
+  a:focus-visible, 
+  button:focus-visible, 
+  input:focus-visible, 
+  select:focus-visible, 
+  textarea:focus-visible,
+  [role="button"]:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Editorial Typography Hierarchy */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Bold editorial headlines — fluid via clamp() so 320px → 1920px scales without overflow */
+  h1 {
+    font-size: clamp(2rem, 1rem + 3.2vw, 3.5rem);
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 1.05rem + 1vw, 1.875rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  /* Premium Body Typography */
+  .font-heading {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .font-body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.011em;
+    line-height: 1.6;
+  }
+
+  .font-label {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Small uppercase metadata labels */
+  .label-uppercase {
+    @apply text-xs font-medium uppercase tracking-wider;
+    letter-spacing: 0.06em;
+  }
+
+  /* Premium Scrollbar - calm and restrained */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/15 rounded-full transition-colors;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/30;
+  }
+}
+
+@layer utilities {
+  /* Container widths - intentional alignment */
+  .container-premium {
+    @apply w-full px-4 md:px-6 lg:px-8;
+  }
+
+  .container-narrow {
+    @apply mx-auto px-4 md:px-6 max-w-4xl;
+  }
+
+  /* Text balance for headlines */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Mobile utilities */
+  .mobile-only {
+    @apply md:hidden;
+  }
+
+  .desktop-only {
+    @apply hidden md:block;
+  }
+
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px] flex items-center justify-center;
+  }
+
+  .safe-bottom {
+    @apply pb-[calc(env(safe-area-inset-bottom)+64px)] md:pb-0;
+  }
+
+  /* Atmospheric Shadow System — restrained; shadows only where elevation matters */
+  .shadow-premium {
+    box-shadow: 
+      0 4px 12px rgba(0, 0, 0, 0.05),
+      0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .shadow-premium-lg {
+    box-shadow: 
+      0 8px 24px rgba(0, 0, 0, 0.08),
+      0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+}
+
+/* Reduced motion support — all animation/transition classes, not a subset */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Ensure content is always visible — never hidden behind entrance animations */
+  .animate-fade-in-up,
+  .animate-scale-in,
+  .animate-in,
+  .animate-in-up,
+  .animate-in-left,
+  .animate-in-right,
+  .scroll-reveal,
+  .animate-stagger > * {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  
+  /* Hover effects */
+  .hover\:scale-102:hover,
+  .hover\:-translate-y-1:hover,
+  .hover\:scale-105:hover {
+    transform: none;
+  }
+}
+
+/* Micro-interactions — 100-200ms, state/feedback only */
+@layer utilities {
+  /* Input transitions (used on auth forms) — capped at 150ms */
+  .transition-smooth {
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Dialog/toast/loading entrance only — 200ms, content ends visible */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+/* Premium Custom Scrollbar */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted)) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Premium Background Patterns — removed: decorative dot grids are banned (anti-vibe #23) */
+
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.animate-cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Scroll-reveal system removed — content must render visible without JS (a11y) */
+
+/* Shiki Dual Theme Support & Custom styling */
+.dark .shiki,
+.dark .shiki span {
+    color: var(--shiki-dark) !important;
+}
+
+.shiki-container {
+    width: 100% !important;
+    overflow-x: auto !important;
+}
+
+/* Word-wrap variant — overrides overflow-x so lines wrap instead of scroll */
+.shiki-container-wrap {
+    width: 100% !important;
+    overflow-x: visible !important;
+}
+
+.shiki-container-wrap pre {
+    padding: 1rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 0 0 6px 6px !important;
+    background-color: hsl(var(--background)) !important;
+    color: hsl(var(--foreground)) !important;
+    font-size: 13px !important;
+    line-height: 1.625 !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-x: visible !important;
+}
+
+.dark .shiki-container-wrap pre {
+    background-color: hsl(var(--card)) !important;
+    color: hsl(var(--card-foreground)) !important;
+}
+
+.dark .shiki-container-wrap pre span {
+    background-color: transparent !important;
+}
+
+.shiki-container pre {
+    padding: 1rem 1.25rem !important;
+    margin: 0 !important;
+    border-radius: 0 0 6px 6px !important;
+    background-color: hsl(var(--background)) !important;
+    color: hsl(var(--foreground)) !important;
+    font-size: 13px !important;
+    line-height: 1.625 !important;
+    overflow-x: auto !important;
+}
+
+.dark .shiki-container pre {
+    background-color: hsl(var(--card)) !important;
+    color: hsl(var(--card-foreground)) !important;
+}
+
+.dark .shiki-container pre span {
+    background-color: transparent !important;
+}
+
+/* Custom scrollbars for code blocks and overflow-x containers */
+.shiki-container::-webkit-scrollbar,
+.shiki-container pre::-webkit-scrollbar,
+.overflow-x-auto::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+.shiki-container::-webkit-scrollbar-track,
+.shiki-container pre::-webkit-scrollbar-track,
+.overflow-x-auto::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.shiki-container::-webkit-scrollbar-thumb,
+.shiki-container pre::-webkit-scrollbar-thumb,
+.overflow-x-auto::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.25);
+    border-radius: 9999px;
+}
+
+.shiki-container::-webkit-scrollbar-thumb:hover,
+.shiki-container pre::-webkit-scrollbar-thumb:hover,
+.overflow-x-auto::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 163, 175, 0.4);
+}
+
+/* Micro-animations for educational decorative elements — REMOVED: perpetual decorative animation is banned (anti-vibe #28) */
