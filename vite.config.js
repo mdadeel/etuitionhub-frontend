@@ -16,7 +16,6 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           // ponytail: pages are already lazy-loaded; let Vite split components naturally
-          if (id.includes('pages/AiAssistant')) return 'ai-assistant';
           if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/') || id.includes('node_modules/react-router')) return 'vendor-react';
           if (id.includes('node_modules/@tanstack/react-query')) return 'vendor-query';
           if (id.includes('node_modules/lucide-react')) return 'vendor-icons';
@@ -89,5 +88,10 @@ export default defineConfig({
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
+  },
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: ['./src/test-setup.js'],
   },
 })

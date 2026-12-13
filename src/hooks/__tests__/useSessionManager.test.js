@@ -1,10 +1,8 @@
+// @vitest-environment node
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
-import path from 'path';
-import process from 'process';
 
-const sourcePath = path.resolve(process.cwd(), 'src/hooks/useSessionManager.js');
-const source = fs.readFileSync(sourcePath, 'utf8');
+const source = fs.readFileSync(new URL('../useSessionManager.js', import.meta.url), 'utf8');
 
 describe('useSessionManager.setJWT source checks', () => {
     it('uses getIdToken(true) to force a fresh token (not the cached default)', () => {

@@ -7,16 +7,7 @@ const emptySuggestions = [];
 
 const SearchEmptyState = ({ query, type = 'results', suggestions = emptySuggestions }) => {
     const navigate = useNavigate();
-    const [spellingSuggestions, setSpellingSuggestions] = useState([]);
-    const [prevQuery, setPrevQuery] = useState(null);
-
-    // Sync state during render if query changes to avoid extra render cycle
-    if (query !== prevQuery) {
-        setPrevQuery(query);
-        if (!query || query.length < 2) {
-            setSpellingSuggestions([]);
-        }
-    }
+    const [spellingState, setSpellingState] = useState({ query: '', items: [] });
 
     useEffect(() => {
         if (!query || query.length < 2) return;
@@ -25,10 +16,12 @@ const SearchEmptyState = ({ query, type = 'results', suggestions = emptySuggesti
             signal: controller.signal,
         })
             .then(r => r.json())
-            .then(data => setSpellingSuggestions(data.suggestions || []))
-            .catch(() => setSpellingSuggestions([]));
+            .then(data => setSpellingState({ query, items: data.suggestions || [] }))
+            .catch(() => setSpellingState({ query, items: [] }));
         return () => controller.abort();
     }, [query]);
+
+    const spellingSuggestions = query && query.length >= 2 && spellingState.query === query ? spellingState.items : [];
 
     return (
         <div className="flex flex-col items-center justify-center py-16 px-4">

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import API_URL from '../config/api';
+import { getFirebase } from '../utils/firebase';
 import toast from 'react-hot-toast';
 import { isAdminPath } from '../lib/authz';
 
@@ -46,7 +47,6 @@ export const resetSession = () => {
 };
 
 const reauthFromFirebase = async () => {
-    const { getFirebase } = await import('../utils/firebase');
     const { auth } = await getFirebase();
     const fbUser = auth.currentUser;
     if (!fbUser?.email) return false;

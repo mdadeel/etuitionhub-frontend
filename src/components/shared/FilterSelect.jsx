@@ -21,21 +21,16 @@ const FilterSelect = ({
     const [searchQuery, setSearchQuery] = useState('');
     const [asyncOptions, setAsyncOptions] = useState([]);
     const [loadingAsync, setLoadingAsync] = useState(false);
-    const [prevIsOpen, setPrevIsOpen] = useState(null);
     const containerRef = useRef(null);
     const searchInputRef = useRef(null);
 
-    // Sync state during render if isOpen changes to avoid extra render cycle
-    if (isOpen !== prevIsOpen) {
-        setPrevIsOpen(isOpen);
+    // Dynamic positioning logic + reset search on close
+    useEffect(() => {
         if (!isOpen) {
             setSearchQuery('');
+            return;
         }
-    }
-
-    // Dynamic positioning logic
-    useEffect(() => {
-        if (isOpen && containerRef.current) {
+        if (containerRef.current) {
             const rect = containerRef.current.getBoundingClientRect();
             const spaceBelow = window.innerHeight - rect.bottom;
             const spaceAbove = rect.top;
