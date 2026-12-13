@@ -370,17 +370,32 @@ const useSessionManager = () => {
                             }
                         }
                     } else {
-                        setDbUser(null);
-                        setUserRole(null);
-                        setDbUserError(null);
-                        setMyOrgs([]);
-                        setOrgContext(null);
-                        setOrgMember(null);
-                        setOrgRole(null);
-                        localStorage.removeItem('x-org-id');
-                        localStorage.removeItem('cached-db-user');
-                        localStorage.removeItem('cached-user-role');
-                        localStorage.removeItem('cached-my-orgs-v3');
+                        let restoredSuperAdmin = false;
+                        try {
+                            const verifyRes = await api.get('/api/auth/verify', { _isRefresh: true });
+                            if (verifyRes.data?.user?.globalRole === 'super_admin') {
+                                setDbUser(verifyRes.data.user);
+                                setUserRole(verifyRes.data.user.role);
+                                setDbUserError(null);
+                                restoredSuperAdmin = true;
+                            }
+                        } catch {
+                            // No active cookie session — clear state below
+                        }
+
+                        if (!restoredSuperAdmin) {
+                            setDbUser(null);
+                            setUserRole(null);
+                            setDbUserError(null);
+                            setMyOrgs([]);
+                            setOrgContext(null);
+                            setOrgMember(null);
+                            setOrgRole(null);
+                            localStorage.removeItem('x-org-id');
+                            localStorage.removeItem('cached-db-user');
+                            localStorage.removeItem('cached-user-role');
+                            localStorage.removeItem('cached-my-orgs-v3');
+                        }
                     }
 
                     initialAuthDoneRef.current = true;

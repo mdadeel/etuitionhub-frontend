@@ -37,7 +37,7 @@ const Register = () => {
             await registerUser(data.email, data.password, data.name, role, data.phone || '')
             toast.dismiss(toastId)
             toast.success('Account created successfully!')
-            navigate('/dashboard')
+            navigate(role === 'tutor' ? '/become-tutor' : '/dashboard')
         } catch (err) {
             console.error('Registration error', err)
             toast.dismiss(toastId)
@@ -54,7 +54,7 @@ const Register = () => {
         try {
             await googleRegister(role)
             toast.success('Signed in with Google')
-            navigate('/dashboard')
+            navigate(role === 'tutor' ? '/become-tutor' : '/dashboard')
         } catch (error) {
             if (error.code === 'USER_EXISTS' || error.message === 'User already exists') {
                 toast.error('An account with this Google email already exists. Please log in instead.')

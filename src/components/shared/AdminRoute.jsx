@@ -24,7 +24,7 @@ const AdminRoute = ({ children }) => {
     );
   }
 
-  if (!user) {
+  if (!user && !dbUser) {
     return (
       <Navigate
         to="/admin-login"

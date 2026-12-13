@@ -81,14 +81,14 @@ const AdminLogin = () => {
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                         <div className="space-y-2">
                             <Label htmlFor="admin-email" className="text-xs font-semibold text-foreground">
-                                Admin Email
+                                Admin Email or Username
                             </Label>
                             <Input
                                 id="admin-email"
-                                type="email"
-                                autoComplete="email"
+                                type="text"
+                                autoComplete="username"
                                 {...register('email', { required: true })}
-                                placeholder="admin@domain.com"
+                                placeholder="admin@domain.com or username"
                                 disabled={loading}
                             />
                         </div>

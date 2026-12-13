@@ -1,6 +1,6 @@
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup, updateProfile, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
 import { getFirebase } from '../utils/firebase';
-import api from '../services/api';
+import api, { resetSession } from '../services/api';
 import toast from 'react-hot-toast';
 import Cookies from 'js-cookie';
 
@@ -102,20 +102,41 @@ const useAuthActions = ({ setUser, setDbUser, setUserRole, setLoading, setJWT, r
         }
     };
 
-    const loginAdmin = async (email, password) => {
+    const loginAdmin = async (identifier, password) => {
         setLoading(true);
         markAuthActionInProgress();
-        try {
-            const { auth } = await getFirebase();
-            const result = await signInWithEmailAndPassword(auth, email, password);
-            await setJWT(result.user.email, result.user);
 
-            // Resolve the DB role BEFORE returning so the caller can route the
-            // user to the correct app (admin vs student) without a redirect flash.
-            const dbUser = await refreshUserFromDB(email);
-
+        const loginSuperAdmin = async () => {
+            const res = await api.post('/api/auth/super-admin', { username: identifier, password }, { _isRefresh: true });
+            resetSession();
+            setDbUser(res.data.user);
+            setUserRole(res.data.user.role);
             setLoading(false);
-            return dbUser;
+            return res.data.user;
+        };
+
+        try {
+            if (!identifier.includes('@')) {
+                return await loginSuperAdmin();
+            }
+
+            try {
+                const { auth } = await getFirebase();
+                const result = await signInWithEmailAndPassword(auth, identifier, password);
+                await setJWT(result.user.email, result.user);
+
+                // Resolve the DB role BEFORE returning so the caller can route the
+                // user to the correct app (admin vs student) without a redirect flash.
+                const dbUser = await refreshUserFromDB(identifier);
+
+                setLoading(false);
+                return dbUser;
+            } catch (fbErr) {
+                if (fbErr.code === 'auth/user-not-found' || fbErr.code === 'auth/invalid-credential' || fbErr.code === 'auth/invalid-email') {
+                    return await loginSuperAdmin();
+                }
+                throw fbErr;
+            }
         } catch (error) {
             setLoading(false);
             if (error.response?.status === 401) {
