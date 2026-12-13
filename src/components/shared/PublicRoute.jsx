@@ -20,15 +20,16 @@ function PublicRoute({ children }) {
     const location = useLocation();
     const [signingOut, setSigningOut] = useState(false);
     const isSignedIn = Boolean(user || dbUser);
-    const postSignupRedirect = isSignedIn && !INTERSTITIAL_ROUTES.has(location.pathname)
+    const shouldRedirect = !loading && isSignedIn && !INTERSTITIAL_ROUTES.has(location.pathname);
+    const postSignupRedirect = shouldRedirect
         ? sessionStorage.getItem('post_signup_redirect')
         : null;
 
     useEffect(() => {
-        if (postSignupRedirect) {
+        if (shouldRedirect && postSignupRedirect) {
             sessionStorage.removeItem('post_signup_redirect');
         }
-    }, [postSignupRedirect]);
+    }, [shouldRedirect, postSignupRedirect]);
 
     // App config (Firebase) failed to load — the login form can't work.
     if (configError) {

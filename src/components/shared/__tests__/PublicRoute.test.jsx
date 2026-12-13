@@ -171,4 +171,46 @@ describe('PublicRoute', () => {
         expect(screen.getByText('Become Tutor Onboarding')).toBeInTheDocument();
         expect(sessionStorage.getItem('post_signup_redirect')).toBeNull();
     });
+
+    it('preserves post_signup_redirect while loading=true and consumes it once loading=false', () => {
+        sessionStorage.setItem('post_signup_redirect', '/become-tutor');
+        mockUseAuth.mockReturnValue({
+            user: { email: 'tutor@test.com', displayName: 'New Tutor' },
+            dbUser: null,
+            loading: true,
+            configError: null,
+            logout: vi.fn(),
+        });
+
+        const { rerender } = render(
+            <MemoryRouter initialEntries={['/register']}>
+                <Routes>
+                    <Route path="/register" element={<PublicRoute><Child /></PublicRoute>} />
+                    <Route path="/become-tutor" element={<div>Become Tutor Onboarding</div>} />
+                </Routes>
+            </MemoryRouter>
+        );
+
+        expect(sessionStorage.getItem('post_signup_redirect')).toBe('/become-tutor');
+
+        mockUseAuth.mockReturnValue({
+            user: { email: 'tutor@test.com', displayName: 'New Tutor' },
+            dbUser: { role: 'student', globalRole: 'user', displayName: 'New Tutor' },
+            loading: false,
+            configError: null,
+            logout: vi.fn(),
+        });
+
+        rerender(
+            <MemoryRouter initialEntries={['/register']}>
+                <Routes>
+                    <Route path="/register" element={<PublicRoute><Child /></PublicRoute>} />
+                    <Route path="/become-tutor" element={<div>Become Tutor Onboarding</div>} />
+                </Routes>
+            </MemoryRouter>
+        );
+
+        expect(screen.getByText('Become Tutor Onboarding')).toBeInTheDocument();
+        expect(sessionStorage.getItem('post_signup_redirect')).toBeNull();
+    });
 });
