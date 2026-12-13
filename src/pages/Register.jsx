@@ -33,12 +33,16 @@ const Register = () => {
     const onSubmit = async (data) => {
         setLoading(true)
         const toastId = toast.loading("Creating account...")
+        if (role === 'tutor') {
+            sessionStorage.setItem('post_signup_redirect', '/become-tutor')
+        }
         try {
             await registerUser(data.email, data.password, data.name, role, data.phone || '')
             toast.dismiss(toastId)
             toast.success('Account created successfully!')
             navigate(role === 'tutor' ? '/become-tutor' : '/dashboard')
         } catch (err) {
+            sessionStorage.removeItem('post_signup_redirect')
             console.error('Registration error', err)
             toast.dismiss(toastId)
             if (err.code === 'auth/email-already-in-use') {
@@ -51,11 +55,15 @@ const Register = () => {
     }
 
     const handleGoogleLogin = async () => {
+        if (role === 'tutor') {
+            sessionStorage.setItem('post_signup_redirect', '/become-tutor')
+        }
         try {
             await googleRegister(role)
             toast.success('Signed in with Google')
             navigate(role === 'tutor' ? '/become-tutor' : '/dashboard')
         } catch (error) {
+            sessionStorage.removeItem('post_signup_redirect')
             if (error.code === 'USER_EXISTS' || error.message === 'User already exists') {
                 toast.error('An account with this Google email already exists. Please log in instead.')
             } else {

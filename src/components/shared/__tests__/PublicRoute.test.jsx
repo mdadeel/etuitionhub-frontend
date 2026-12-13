@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('../../../contexts/AuthContext', () => ({
@@ -147,5 +147,28 @@ describe('PublicRoute', () => {
 
         await user.click(screen.getByText('Sign out'));
         expect(logout).toHaveBeenCalledTimes(1);
+    });
+
+    it('consumes post_signup_redirect once on /register when signed in', () => {
+        sessionStorage.setItem('post_signup_redirect', '/become-tutor');
+        mockUseAuth.mockReturnValue({
+            user: { email: 'tutor@test.com', displayName: 'New Tutor' },
+            dbUser: { role: 'student', globalRole: 'user', displayName: 'New Tutor' },
+            loading: false,
+            configError: null,
+            logout: vi.fn(),
+        });
+
+        render(
+            <MemoryRouter initialEntries={['/register']}>
+                <Routes>
+                    <Route path="/register" element={<PublicRoute><Child /></PublicRoute>} />
+                    <Route path="/become-tutor" element={<div>Become Tutor Onboarding</div>} />
+                </Routes>
+            </MemoryRouter>
+        );
+
+        expect(screen.getByText('Become Tutor Onboarding')).toBeInTheDocument();
+        expect(sessionStorage.getItem('post_signup_redirect')).toBeNull();
     });
 });

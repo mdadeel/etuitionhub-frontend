@@ -181,12 +181,12 @@ const DashboardLayout = ({ children }) => {
     return <div className="flex items-center justify-center min-h-[50vh] p-8 text-destructive">Could not load app config: {configError}</div>;
   }
 
-  if (!user) {
-    return <Navigate to="/login" />;
-  }
-
   if (loading) {
     return <DashboardSkeleton />;
+  }
+
+  if (!user && !dbUser) {
+    return <Navigate to="/login" />;
   }
 
   if (user && !dbUser) {

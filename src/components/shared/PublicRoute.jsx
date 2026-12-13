@@ -4,7 +4,7 @@
 // password-reset) keep showing it so admins can switch accounts and users can
 // reset a different password. Routes that don't (/login, /register) just
 // redirect to the dashboard — the interstitial is friction there.
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { defaultRouteFor } from '../../lib/authz';
@@ -19,6 +19,16 @@ function PublicRoute({ children }) {
     const navigate = useNavigate();
     const location = useLocation();
     const [signingOut, setSigningOut] = useState(false);
+    const isSignedIn = Boolean(user || dbUser);
+    const postSignupRedirect = isSignedIn && !INTERSTITIAL_ROUTES.has(location.pathname)
+        ? sessionStorage.getItem('post_signup_redirect')
+        : null;
+
+    useEffect(() => {
+        if (postSignupRedirect) {
+            sessionStorage.removeItem('post_signup_redirect');
+        }
+    }, [postSignupRedirect]);
 
     // App config (Firebase) failed to load — the login form can't work.
     if (configError) {
@@ -48,13 +58,13 @@ function PublicRoute({ children }) {
     // Logged in: /login and /register redirect straight to dashboard.
     // Admin-login / password-reset show the interstitial so admins can
     // switch accounts and users can sign out to reset a different password.
-    if (user) {
+    if (isSignedIn) {
         if (!INTERSTITIAL_ROUTES.has(location.pathname)) {
-            return <Navigate to={defaultRouteFor(dbUser)} replace />;
+            return <Navigate to={postSignupRedirect || defaultRouteFor(dbUser)} replace />;
         }
 
         // ponytail: interstitial for admin/password-reset routes only
-        const displayName = dbUser?.displayName || user.displayName || user.email;
+        const displayName = dbUser?.displayName || user?.displayName || user?.email || 'Admin';
         const roleLabel = dbUser?.globalRole === 'super_admin'
             ? 'Super Admin'
             : dbUser?.role || '';
