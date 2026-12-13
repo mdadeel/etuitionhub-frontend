@@ -227,7 +227,7 @@ const Navbar = () => {
 
           {/* Platform Logo */}
           <Link to="/" aria-label="e-tuitionBD home" className="shrink-0 flex items-center rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20">
-            <Logo showText={false} />
+            <Logo showText={false} boxSize="size-10" iconSize="size-6" />
           </Link>
 
           {/* Desktop Search Bar (Expandable + Keyboard-Aware) */}
@@ -437,7 +437,7 @@ const Navbar = () => {
                   to={link.path}
                   className={({ isActive }) =>
                     cn(
-                      "relative flex items-center gap-2 px-4 xl:px-5 h-full text-xs xl:text-sm font-medium transition-all duration-200 select-none group",
+                      "relative flex items-center gap-2 px-4 xl:px-5 h-full text-xs xl:text-sm font-medium whitespace-nowrap transition-all duration-200 select-none group",
                       isActive
                         ? "text-primary font-semibold"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
@@ -483,18 +483,20 @@ const Navbar = () => {
             </button>
           )}
 
-          {/* Primary CTA: Post Tuition (Only high-emphasis action) */}
-          <Button
-            asChild
-            size="sm"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs gap-1.5 px-3.5 sm:px-4 h-9 sm:h-10 rounded-full shadow-sm hover:shadow transition-all duration-200 active:scale-95 shrink-0"
-          >
-            <Link to="/post-tuition">
-              <Plus size={15} strokeWidth={2.5} />
-              <span className="hidden xs:inline">{t("nav.post_tuition_btn", "Post Tuition")}</span>
-              <span className="xs:hidden">{t("nav.post", "Post")}</span>
-            </Link>
-          </Button>
+          {/* Primary CTA: Post Tuition (Only high-emphasis action) — logged-in users only */}
+          {user && (
+            <Button
+              asChild
+              size="sm"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs gap-1.5 px-3.5 sm:px-4 h-9 sm:h-10 rounded-full shadow-sm hover:shadow transition-all duration-200 active:scale-95 shrink-0 whitespace-nowrap"
+            >
+              <Link to="/post-tuition">
+                <Plus size={15} strokeWidth={2.5} />
+                <span className="hidden xs:inline">{t("nav.post_tuition_btn", "Post Tuition")}</span>
+                <span className="xs:hidden">{t("nav.post", "Post")}</span>
+              </Link>
+            </Button>
+          )}
 
           {/* Grouped Utility Actions */}
           <div className="flex items-center gap-1 sm:gap-1.5">
@@ -568,7 +570,7 @@ const Navbar = () => {
             <div className="hidden sm:flex items-center gap-2">
               <Link
                 to="/login"
-                className="text-muted-foreground hover:text-foreground text-xs font-medium px-3 py-2 rounded-full hover:bg-muted/60 transition-colors"
+                className="text-muted-foreground hover:text-foreground text-xs font-medium px-3 py-2 rounded-full hover:bg-muted/60 transition-colors whitespace-nowrap"
               >
                 {t("nav.login", "Sign In")}
               </Link>
