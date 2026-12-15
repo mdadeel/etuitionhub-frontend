@@ -235,7 +235,7 @@ const OrganizationDetails = () => {
       />
 
       {/* Hero Cover Banner */}
-      <div className="h-52 sm:h-64 md:h-80 bg-gradient-to-r from-primary/20 via-primary/10 to-muted w-full relative overflow-hidden">
+      <div className="h-52 sm:h-64 md:h-80 bg-muted w-full relative overflow-hidden">
         {organization.profile?.banner ? (
           <img
             src={organization.profile.banner}
@@ -373,7 +373,7 @@ const OrganizationDetails = () => {
         </div>
 
         {/* Sticky Sub-Navigation Bar */}
-        <div className="sticky top-14 z-30 bg-background/95 backdrop-blur-md border-b border-border mb-8 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
+        <div className="sticky top-14 z-30 bg-background border-b border-border mb-8 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 overflow-x-auto py-2.5 no-scrollbar">
             {tabs.map((tab) => {
               const TabIcon = tab.icon;
@@ -897,7 +897,7 @@ const OrganizationDetails = () => {
           {/* Right Rail / Sticky Persistent Sidebar */}
           <aside className="space-y-6">
             {/* Quick Admission CTA Card */}
-            <Card className="p-6 border border-primary/20 bg-gradient-to-b from-primary/10 via-card to-card space-y-4">
+            <Card className="p-6 border border-primary/20 bg-card space-y-4">
               <div className="space-y-1">
                 <span className="px-2 py-0.5 text-[9px] font-bold uppercase bg-primary text-primary-foreground rounded">
                   {t("org.intake_open", "Intake Open")}
@@ -961,7 +961,7 @@ const OrganizationDetails = () => {
       </div>
 
       {/* Mobile Sticky Bottom Action Bar */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-md border-t border-border p-3 flex items-center gap-2 shadow-2xl safe-bottom">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card border-t border-border p-3 flex items-center gap-2 shadow-lg safe-bottom">
         {primaryPhone && (
           <Button
             variant="outline"

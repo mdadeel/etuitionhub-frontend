@@ -73,7 +73,7 @@ const TutorCard = memo(({ tutor, searchQuery = "", isBannerPreview = false, init
     <Card
       hover={false}
       className={cn(
-        "group h-full flex flex-col border border-border/80 bg-card text-card-foreground rounded-xl relative transition-all duration-200",
+        "group h-full flex flex-col border border-border/80 bg-card text-card-foreground rounded-md relative transition-all duration-200",
         isBannerPreview ? "" : "cursor-pointer hover:border-primary/40 hover:shadow-md"
       )}
       onClick={isBannerPreview ? undefined : () => navigate(`/tutor/${_id}`)}
@@ -192,7 +192,7 @@ const TutorCard = memo(({ tutor, searchQuery = "", isBannerPreview = false, init
                   alt={displayName ? `${displayName}'s profile picture` : "Tutor profile picture"}
                   size="lg"
                   gender={tutor.gender}
-                  className="size-14 ring-1 ring-border rounded-xl"
+                  className="size-14 ring-1 ring-border rounded-md"
                 />
               </div>
               {isVerified && (

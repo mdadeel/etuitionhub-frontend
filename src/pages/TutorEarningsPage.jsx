@@ -90,7 +90,7 @@ const TutorEarningsPage = () => {
       </Helmet>
 
       {/* Hero Header */}
-      <section className="relative pt-12 pb-16 bg-gradient-to-b from-primary/10 via-background to-background border-b border-border/60">
+      <section className="relative pt-12 pb-16 bg-muted/40 border-b border-border/60">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
             <Sparkles size={14} />
@@ -180,7 +180,7 @@ const TutorEarningsPage = () => {
           {/* Results Comparison Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
             {/* eTuitionHub Box (Highlighted Winner) */}
-            <div className="relative rounded-2xl bg-gradient-to-b from-primary/10 to-primary/5 border-2 border-primary pt-8 px-6 pb-6 flex flex-col justify-between shadow-md">
+            <div className="relative rounded-md bg-card border-2 border-primary pt-8 px-6 pb-6 flex flex-col justify-between shadow-md">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
                 eTuitionHub (Winner)
               </div>
@@ -396,7 +396,7 @@ const TutorEarningsPage = () => {
 
       {/* Bottom CTA Banner */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
-        <div className="rounded-3xl bg-gradient-to-r from-primary/15 via-primary/10 to-card border border-primary/20 p-8 sm:p-12 text-center space-y-4">
+        <div className="rounded-md bg-muted/50 border border-primary/20 p-8 sm:p-12 text-center space-y-4">
           <h2 className="text-2xl sm:text-4xl font-heading font-bold text-foreground">
             Ready to Earn More and Teach on Your Terms?
           </h2>
