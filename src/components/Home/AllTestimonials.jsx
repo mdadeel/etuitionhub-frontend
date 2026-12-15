@@ -62,7 +62,7 @@ const AllTestimonials = () => {
                 const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
                 const rating = it.rating || 5;
                 return (
-                  <article key={it._id || idx} className="p-6 rounded-lg border border-border/50 bg-card/50 backdrop-blur-sm flex flex-col justify-between min-h-[220px]">
+                  <article key={it._id || idx} className="p-6 rounded-lg border border-border/50 bg-card flex flex-col justify-between min-h-[220px]">
                     <div>
                       <div className="flex gap-1 mb-3" aria-label={`${rating} out of 5 stars`}>
                         {Array.from({ length: rating }).map((_, i) => (

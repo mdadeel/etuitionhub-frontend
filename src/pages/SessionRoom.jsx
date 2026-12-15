@@ -101,7 +101,7 @@ export default function SessionRoom() {
     useEffect(() => {
         // No WebRTC on Vercel (serverless, no persistent connections)
         if (API_URL.includes('vercel')) {
-            console.log('SessionRoom: WebRTC/Video not available on Vercel');
+            console.warn('SessionRoom: WebRTC/Video not available on Vercel');
             return;
         }
 

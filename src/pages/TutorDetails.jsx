@@ -447,7 +447,7 @@ const TutorDetails = () => {
 
         {/* Message Modal */}
         {isMessageModalOpen && (
-          <div className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4">
             <div className="bg-card w-full max-w-md rounded-2xl border border-border/80 shadow-xl p-6 animate-in fade-in zoom-in duration-200">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-lg font-bold font-heading text-foreground">
@@ -527,7 +527,7 @@ const TutorDetails = () => {
 
         {/* Hire Request Status Modal */}
         {isStatusModalOpen && existingRequest && (
-          <div className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4">
             <div className="bg-card w-full max-w-sm rounded-2xl border border-border/80 shadow-xl p-6 animate-in fade-in zoom-in duration-200">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-lg font-bold font-heading text-foreground">

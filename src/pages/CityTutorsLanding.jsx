@@ -140,7 +140,7 @@ const CityTutorsLanding = () => {
       </Helmet>
 
       {/* Hero / Header Section */}
-      <section className="relative pt-6 pb-12 sm:pb-16 bg-gradient-to-b from-primary/5 via-background to-background border-b border-border/60">
+      <section className="relative pt-6 pb-12 sm:pb-16 bg-background border-b border-border/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-4">
             <Breadcrumb items={breadcrumbs} />
@@ -385,7 +385,7 @@ const CityTutorsLanding = () => {
 
       {/* Sticky / Footer Conversion Box */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
-        <div className="rounded-3xl bg-gradient-to-r from-primary/15 via-primary/10 to-card border border-primary/20 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+        <div className="rounded-lg bg-primary/10 border border-primary/20 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
           <div className="space-y-2 max-w-xl">
             <h3 className="text-2xl sm:text-3xl font-heading font-bold text-foreground">
               Looking for a custom tutor in {loc.displayName}?

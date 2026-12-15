@@ -578,7 +578,7 @@ const TuitionDetails = () => {
         </div>
         <LoginRequiredModal open={showLoginModal} onOpenChange={setShowLoginModal} action="apply for this tuition" />
         {showReachOutModal && (
-            <div className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4">
                 <div className="bg-card w-full max-w-md rounded-lg border border-border/80 shadow-lg p-6 animate-in fade-in zoom-in duration-200">
                     <div className="flex justify-between items-center mb-4">
                         <h3 className="text-lg font-heading text-foreground">Reach Out to Student</h3>

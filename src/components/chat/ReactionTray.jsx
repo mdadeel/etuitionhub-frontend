@@ -64,7 +64,7 @@ const ReactionTray = ({ onReact, onClose, anchorRect, isMe }) => {
                 transformOrigin: `${originY} ${originX}`
             }}
             className={cn(
-                "z-[1100] flex items-center gap-1 bg-background/95 backdrop-blur-xl border border-border/30 shadow-2xl rounded-full px-1 py-1 ring-1 ring-black/5 tray-animate"
+                "z-[1100] flex items-center gap-1 bg-background/95 border border-border/30 shadow-2xl rounded-full px-1 py-1 ring-1 ring-black/5 tray-animate"
             )}
         >
             <style>

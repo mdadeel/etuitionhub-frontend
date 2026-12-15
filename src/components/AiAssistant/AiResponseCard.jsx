@@ -889,7 +889,7 @@ export default function AiResponseCard({
 
                 {/* Optional inline quiz CTA (Neo-Brutalist Premium style) */}
                 {quizCta && (
-                    <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-lg border border-border bg-gradient-to-b from-transparent to-accent/5">
+                    <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-lg border border-border bg-muted/30">
                         <div className="flex flex-col gap-1">
                             <h3 className="text-[16px] font-bold text-foreground flex items-center gap-2">
                                 <Brain size={18} className="text-accent" />

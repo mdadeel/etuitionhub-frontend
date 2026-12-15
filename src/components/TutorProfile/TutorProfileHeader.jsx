@@ -56,21 +56,21 @@ const TutorProfileHeader = ({
   return (
     <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm mb-6">
       {/* Editorial Decorative Mesh Banner */}
-      <div className="h-32 sm:h-44 w-full bg-gradient-to-r from-primary/15 via-primary/5 to-accent/20 relative">
+      <div className="h-32 sm:h-44 w-full bg-muted relative">
         <div className="absolute inset-0 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px] opacity-25 dark:opacity-15" />
         <div className="absolute top-4 right-4 flex items-center gap-2">
           <SaveButton
             type="tutor"
             id={tutor._id}
             isAuthenticated={isAuthenticated}
-            className="p-2.5 rounded-xl bg-background/80 backdrop-blur border border-border/60 hover:bg-background text-foreground shadow-sm transition-all"
+            className="p-2.5 rounded-xl bg-background/80 border border-border/60 hover:bg-background text-foreground shadow-sm transition-all"
           />
           <button
             type="button"
             onClick={handleShare}
             aria-label={t('common.share', 'Share Profile')}
             title={t('common.share', 'Share Profile')}
-            className="p-2.5 rounded-xl bg-background/80 backdrop-blur border border-border/60 hover:bg-background text-foreground shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="p-2.5 rounded-xl bg-background/80 border border-border/60 hover:bg-background text-foreground shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <Share2 className="size-4" />
           </button>

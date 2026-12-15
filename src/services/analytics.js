@@ -12,7 +12,7 @@ export function trackEvent(action, label, value) {
   };
 
   if (IS_DEV) {
-    console.log('[analytics]', event);
+    console.debug('[analytics]', event);
   }
 
   if (typeof window.gtag === 'function') {
@@ -28,13 +28,15 @@ export async function trackPageView(path) {
   const url = path || window.location.pathname + window.location.search;
 
   if (IS_DEV) {
-    console.log('[analytics] page_view:', url);
+    console.debug('[analytics] page_view:', url);
   }
 
   if (typeof window.gtag === 'function') {
     // GA measurement id comes from the backend /api/config (no frontend env).
     const config = await getClientConfig().catch(() => null);
-    window.gtag('config', config?.gaMeasurementId || 'G-XXXXXXXXXX', {
+    // Never report to a placeholder property when GA isn't configured.
+    if (!config?.gaMeasurementId) return;
+    window.gtag('config', config.gaMeasurementId, {
       page_path: url,
     });
   }

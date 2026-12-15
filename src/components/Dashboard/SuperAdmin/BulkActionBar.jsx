@@ -58,7 +58,7 @@ const BulkActionBar = ({ selectedIds, onClear, onAction, total = 0 }) => {
   const loading = bulkMutation.isPending ? bulkMutation.variables?.action : null;
 
   return (
-    <div className="sticky top-0 z-10 mb-3 flex items-center justify-between gap-3 px-4 py-2.5 bg-primary/5 border border-primary/20 rounded-lg backdrop-blur-sm">
+    <div className="sticky top-0 z-10 mb-3 flex items-center justify-between gap-3 px-4 py-2.5 bg-primary/5 border border-primary/20 rounded-lg">
       <div className="flex items-center gap-2">
         <span className="text-sm font-semibold text-foreground">
           {selectedIds.length} selected

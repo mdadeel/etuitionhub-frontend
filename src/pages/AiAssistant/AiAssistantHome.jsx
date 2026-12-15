@@ -149,13 +149,6 @@ export default function AiAssistantHome() {
                                                 isMobileHidden
                                             )}
                                         >
-                                            {/* Gradient layer */}
-                                            <span
-                                                className={cn(
-                                                    'absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none',
-                                                    action.color,
-                                                )}
-                                            />
                                             {/* Icon */}
                                             <div className="relative z-10 size-7 rounded-lg bg-muted flex items-center justify-center group-hover:bg-primary/10 transition-colors">
                                                 <Icon size={14} strokeWidth={2.2} className="text-muted-foreground group-hover:text-primary transition-colors" />

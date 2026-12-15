@@ -31,14 +31,14 @@ export default defineConfig([
           caughtErrorsIgnorePattern: '^[A-Z_]',
         },
       ],
-      'no-console': ['warn', { allow: ['warn', 'error'] }],
+      'no-console': ['warn', { allow: ['warn', 'error', 'debug'] }],
       'no-restricted-imports': ['error', {
         patterns: [{ group: ['**/mockData', '**/mockData.js'], message: 'Mock data must not ship in production code. Use real API data and loading/empty states.' }],
       }],
-      // Design-system ratchet (warn now, error once the codebase is clean).
+      // Design-system ratchet (warn now, error once the codebase is clean). Radii are capped in tailwind.config.js.
       'no-restricted-syntax': ['warn',
-        { selector: "Literal[value=/\\b(rounded-(xl|2xl|3xl)|bg-gradient-to-\\w+|backdrop-blur(-\\w+)?)\\b/]", message: 'Design system: no large radii, gradients or blur. Use 0-4px radius and flat semantic tokens.' },
-        { selector: "TemplateElement[value.raw=/\\b(rounded-(xl|2xl|3xl)|bg-gradient-to-\\w+|backdrop-blur(-\\w+)?)\\b/]", message: 'Design system: no large radii, gradients or blur. Use 0-4px radius and flat semantic tokens.' },
+        { selector: "Literal[value=/(\\bbackdrop-blur|\\b(from|via|to)-(primary|accent))/]", message: 'Design system: no blur or decorative brand gradients. Fades to background/card are fine.' },
+        { selector: "TemplateElement[value.raw=/(\\bbackdrop-blur|\\b(from|via|to)-(primary|accent))/]", message: 'Design system: no blur or decorative brand gradients. Fades to background/card are fine.' },
         { selector: "Literal[value=/\\b(bg|text|border|ring|from|via|to)-(red|blue|green|yellow|orange|purple|pink|indigo|emerald|amber|rose|sky|slate|gray|zinc|neutral|teal|cyan|lime|violet|fuchsia|stone)-\\d{2,3}\\b/]", message: 'Design system: use semantic tokens (bg-background, text-foreground, bg-primary, ...) not raw palette colors.' },
       ],
       'react-hooks/set-state-in-effect': 'off',
@@ -46,4 +46,8 @@ export default defineConfig([
     },
   },
 
+  {
+    files: ['**/__tests__/**', '**/*.test.{js,jsx}', 'e2e/**'],
+    rules: { 'no-console': 'off', 'no-restricted-syntax': 'off' },
+  },
 ])
