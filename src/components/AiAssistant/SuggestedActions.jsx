@@ -25,7 +25,6 @@ const ACTIONS = [
         icon: Lightbulb,
         prompt: 'Explain ',
         forceTemplate: 'concept',
-        color: 'from-primary/20 to-primary/0',
     },
     {
         id: 'quiz',
@@ -35,7 +34,6 @@ const ACTIONS = [
         icon: ClipboardList,
         prompt: 'Generate a quiz on ',
         forceTemplate: 'general',
-        color: 'from-emerald-500/20 to-emerald-500/0',
     },
     {
         id: 'math',
@@ -45,7 +43,6 @@ const ACTIONS = [
         icon: Calculator,
         prompt: 'Solve: ',
         forceTemplate: 'math',
-        color: 'from-teal-500/20 to-teal-500/0',
     },
     {
         id: 'ielts',
@@ -55,7 +52,6 @@ const ACTIONS = [
         icon: FileEdit,
         prompt: 'Review this IELTS Writing Task 2 response: ',
         forceTemplate: 'ielts',
-        color: 'from-amber-500/20 to-amber-500/0',
     },
     {
         id: 'tutor',
@@ -65,7 +61,6 @@ const ACTIONS = [
         icon: Search,
         prompt: 'Help me find a tutor for ',
         forceTemplate: 'general',
-        color: 'from-pink-500/20 to-pink-500/0',
     },
     {
         id: 'study-plan',
@@ -75,7 +70,6 @@ const ACTIONS = [
         icon: Map,
         prompt: 'Create a study plan for ',
         forceTemplate: 'general',
-        color: 'from-cyan-500/20 to-cyan-500/0',
     },
     {
         id: 'homework',
@@ -85,7 +79,6 @@ const ACTIONS = [
         icon: BookMarked,
         prompt: 'Help me with this homework problem: ',
         forceTemplate: 'concept',
-        color: 'from-orange-500/20 to-orange-500/0',
     },
     {
         id: 'programming',
@@ -95,7 +88,6 @@ const ACTIONS = [
         icon: Code2,
         prompt: 'Write a program that ',
         forceTemplate: 'programming',
-        color: 'from-indigo-500/20 to-indigo-500/0',
     },
 ];
 
@@ -125,12 +117,6 @@ export default function SuggestedActions({ onAction, className = '' }) {
                                 : 'border-border bg-card/50 text-muted-foreground hover:border-primary/40 hover:text-foreground hover:shadow-sm hover:-translate-y-0.5',
                         )}
                     >
-                        <span
-                            className={cn(
-                                'absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none',
-                                action.color,
-                            )}
-                        />
                         <Icon
                             size={14}
                             strokeWidth={2.3}

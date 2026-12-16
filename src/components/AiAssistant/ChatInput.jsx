@@ -384,7 +384,7 @@ function pickRecognitionLang() {
                         {slashMenuOpen && filteredSubjects.length > 0 && (
                             <div
                                 ref={slashMenuRef}
-                                className="absolute bottom-full left-0 right-0 mb-3.5 z-50 rounded-lg border border-border/30 bg-card/95 backdrop-blur-md shadow-[0_12px_40px_rgba(0,0,0,0.12)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.4)] overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-200"
+                                className="absolute bottom-full left-0 right-0 mb-3.5 z-50 rounded-lg border border-border/30 bg-card/95 shadow-[0_12px_40px_rgba(0,0,0,0.12)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.4)] overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-200"
                             >
                                 <div className="max-h-48 overflow-y-auto py-2 scrollbar-thin scrollbar-thumb-muted-foreground/20 scrollbar-track-transparent">
                                     {filteredSubjects.map((key, i) => {

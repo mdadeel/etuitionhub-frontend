@@ -138,7 +138,7 @@ const OnboardingChecklist = () => {
   };
 
   return (
-    <Card className="mb-6 overflow-hidden border border-primary/20 bg-gradient-to-r from-primary/5 via-card to-card shadow-sm">
+    <Card className="mb-6 overflow-hidden border border-primary/20 bg-card shadow-sm">
       <div className="p-5 md:p-6">
         {/* Header Section */}
         <div className="flex items-start justify-between gap-4">

@@ -38,7 +38,7 @@ export default function AiAssistantLayout({ children, showBack = false, rightSlo
             {/* Mobile Sidebar Overlay & Drawer */}
             {isMobileSidebarOpen && (
                 <div 
-                    className="fixed inset-0 bg-background/80 backdrop-blur-sm z-[110] lg:hidden animate-in fade-in duration-200"
+                    className="fixed inset-0 bg-background/80 z-[110] lg:hidden animate-in fade-in duration-200"
                     onClick={() => setIsMobileSidebarOpen(false)}
                 />
             )}

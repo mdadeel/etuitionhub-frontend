@@ -187,7 +187,7 @@ const DashSettings = () => {
             </div>
 
             {modifiedKeys.size > 0 && (
-                <div className="fixed bottom-24 left-1/2 -translate-x-1/2 bg-card border border-border text-foreground px-6 py-4 rounded-lg shadow-2xl flex items-center gap-6 animate-in slide-in-from-bottom-10 z-[100] backdrop-blur-xl">
+                <div className="fixed bottom-24 left-1/2 -translate-x-1/2 bg-card border border-border text-foreground px-6 py-4 rounded-lg shadow-2xl flex items-center gap-6 animate-in slide-in-from-bottom-10 z-[100]">
                     <span className="text-[9px] font-label font-semibold uppercase tracking-wider text-muted-foreground">
                         {modifiedKeys.size} settings modified
                     </span>

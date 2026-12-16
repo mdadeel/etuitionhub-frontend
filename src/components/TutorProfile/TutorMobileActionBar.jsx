@@ -18,7 +18,7 @@ const TutorMobileActionBar = ({
   const monthlyFee = tutor.expectedSalary;
 
   return (
-    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 backdrop-blur border-t border-border p-3 shadow-lg flex items-center justify-between gap-3">
+    <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 border-t border-border p-3 shadow-lg flex items-center justify-between gap-3">
       {/* Price info */}
       <div className="min-w-0">
         <p className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider leading-tight">

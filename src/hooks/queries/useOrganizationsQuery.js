@@ -1,6 +1,5 @@
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import api from '../../services/api';
-import { MOCK_ORGANIZATIONS } from '../../data/mockData';
 
 const buildParams = (filters = {}) => {
     const params = new URLSearchParams();
@@ -8,16 +7,6 @@ const buildParams = (filters = {}) => {
         if (v != null && v !== '') params.append(k, v);
     }
     return params.toString();
-};
-
-const isDefaultFilters = (filters = {}) => {
-    return !filters.search
-        && (!filters.type || filters.type === 'all')
-        && (!filters.category || filters.category === 'all')
-        && (!filters.district || filters.district === 'all')
-        && (!filters.division || filters.division === 'all')
-        && !filters.verified
-        && (!filters.sort || filters.sort === 'newest');
 };
 
 // Batch 4a: cached, cancellable organization directory listing.
@@ -30,7 +19,6 @@ export const useOrganizationsQuery = (filters = {}) =>
             const res = await api.get(`/api/v1/organizations?${buildParams(filters)}`, { signal });
             return res.data?.data || [];
         },
-        initialData: isDefaultFilters(filters) ? MOCK_ORGANIZATIONS : undefined,
         staleTime: 60_000,
         placeholderData: keepPreviousData,
     });

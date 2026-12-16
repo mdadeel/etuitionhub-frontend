@@ -49,7 +49,7 @@ const FacetedFilterSidebar = ({
     <aside
       className={cn(
         "lg:col-span-1 h-full",
-        "fixed inset-0 z-[110] bg-black/60 backdrop-blur-xs lg:relative lg:inset-auto lg:z-auto lg:bg-transparent transition-opacity duration-200",
+        "fixed inset-0 z-[110] bg-black/60 lg:relative lg:inset-auto lg:z-auto lg:bg-transparent transition-opacity duration-200",
         isOpen
           ? "opacity-100 pointer-events-auto"
           : "opacity-0 pointer-events-none lg:opacity-100 lg:pointer-events-auto",

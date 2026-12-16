@@ -62,7 +62,7 @@ const OrganizationCard = ({ org, isMember, onApply }) => {
     <article className="group bg-card border border-border/80 hover:border-primary/40 rounded-2xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative">
       <div>
         {/* Visual Cover Banner with Glassmorphic Badges */}
-        <div className="h-32 sm:h-36 bg-gradient-to-r from-primary/15 via-primary/5 to-accent/20 relative overflow-hidden">
+        <div className="h-32 sm:h-36 bg-muted relative overflow-hidden">
           {org.profile?.banner ? (
             <img
               src={org.profile.banner}
@@ -82,7 +82,7 @@ const OrganizationCard = ({ org, isMember, onApply }) => {
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
             {/* Institution Category Tag */}
             <span
-              className={`px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-lg border backdrop-blur-md shadow-xs ${typeMeta.badge}`}
+              className={`px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded-lg border shadow-xs ${typeMeta.badge}`}
             >
               {typeMeta.label}
             </span>

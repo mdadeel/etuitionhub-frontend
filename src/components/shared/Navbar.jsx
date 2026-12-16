@@ -172,7 +172,7 @@ const Navbar = () => {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-200 w-full h-16 bg-background/95 backdrop-blur-md border-b border-border/80",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-200 w-full h-16 bg-background/95 border-b border-border/80",
         isScrolled ? "shadow-sm shadow-black/5" : ""
       )}
     >
@@ -583,7 +583,7 @@ const Navbar = () => {
       {isMenuOpen && (
         <>
           <div
-            className="fixed inset-0 top-16 bg-background/60 backdrop-blur-sm z-[90] lg:hidden animate-in fade-in duration-200"
+            className="fixed inset-0 top-16 bg-background/60 z-[90] lg:hidden animate-in fade-in duration-200"
             onClick={() => setIsMenuOpen(false)}
           />
           <div className="lg:hidden absolute top-[100%] left-0 right-0 bg-background border-b border-border shadow-xl z-[100] animate-in fade-in slide-in-from-top-2 duration-200">

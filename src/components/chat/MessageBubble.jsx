@@ -372,7 +372,7 @@ const MessageBubble = memo(({
                     {/* Hover Actions - Left for Me (Glass Pill Aesthetic) */}
                     {isMe && !isDeleted && (
                         <div className={cn(
-                            "flex items-center gap-1.5 mr-2 px-2.5 py-1 bg-background/80 dark:bg-muted/40 backdrop-blur-md border border-border/30 rounded-full shadow-sm transition-all duration-150 shrink-0",
+                            "flex items-center gap-1.5 mr-2 px-2.5 py-1 bg-background/80 dark:bg-muted/40 border border-border/30 rounded-full shadow-sm transition-all duration-150 shrink-0",
                             (showReactionTray || showMoreMenu) 
                                 ? "opacity-100 scale-100 pointer-events-auto" 
                                 : "opacity-0 scale-95 pointer-events-none group-hover/bubble:opacity-100 group-hover/bubble:scale-100 group-hover/bubble:pointer-events-auto"
@@ -414,7 +414,7 @@ const MessageBubble = memo(({
                             "bubble-content px-4 py-2 text-[14px] relative leading-relaxed w-fit font-body z-10 flex flex-col gap-1 transition-all duration-200",
                             roundedClass,
                             isMe 
-                                ? (isDeleted ? "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700" : "bg-gradient-to-br from-[#3B82F6] to-[#2563EB] text-white ml-auto shadow-[0_2px_8px_rgba(37,99,235,0.15)] hover:shadow-[0_4px_16px_rgba(37,99,235,0.25)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.35)]")
+                                ? (isDeleted ? "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700" : "bg-primary text-primary-foreground ml-auto shadow-sm")
                                 : (isDeleted ? "bg-slate-100/50 dark:bg-slate-800/50 text-slate-400 dark:text-slate-500 italic border border-slate-200/50 dark:border-slate-700/50" : "bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 mr-auto border border-slate-150 dark:border-slate-700/80 shadow-[0_1px_3px_rgba(0,0,0,0.02)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]"),
                             isHighlighted && "ring-2 ring-blue-500 ring-offset-2 ring-offset-background shadow-lg shadow-blue-500/20",
                             isDeleted && "py-1.5 px-3 text-[12.5px]"
@@ -434,7 +434,7 @@ const MessageBubble = memo(({
                     {/* Hover Actions - Right for Them (Glass Pill Aesthetic) */}
                     {!isMe && !isDeleted && (
                         <div className={cn(
-                            "flex items-center gap-1.5 ml-2 px-2.5 py-1 bg-background/80 dark:bg-muted/40 backdrop-blur-md border border-border/30 rounded-full shadow-sm transition-all duration-150 shrink-0",
+                            "flex items-center gap-1.5 ml-2 px-2.5 py-1 bg-background/80 dark:bg-muted/40 border border-border/30 rounded-full shadow-sm transition-all duration-150 shrink-0",
                             (showReactionTray || showMoreMenu) 
                                 ? "opacity-100 scale-100 pointer-events-auto" 
                                 : "opacity-0 scale-95 pointer-events-none group-hover/bubble:opacity-100 group-hover/bubble:scale-100 group-hover/bubble:pointer-events-auto"
@@ -545,7 +545,7 @@ const MessageBubble = memo(({
                         position: 'fixed',
                         transformOrigin: isMe ? 'top right' : 'top left'
                     }}
-                    className="z-[1200] bg-background/95 backdrop-blur-xl border border-border/40 shadow-xl rounded-xl py-1.5 min-w-[150px] ring-1 ring-black/5 overflow-hidden"
+                    className="z-[1200] bg-background/95 border border-border/40 shadow-xl rounded-xl py-1.5 min-w-[150px] ring-1 ring-black/5 overflow-hidden"
                 >
                     <button
                         type="button"
