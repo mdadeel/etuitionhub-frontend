@@ -1,6 +1,7 @@
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/button';
 import useAnimateOnScroll from '../../hooks/useAnimateOnScroll';
 import { trackEvent } from '../../services/analytics';
 import PoruaLogo from '../AiAssistant/PoruaLogo';
@@ -11,18 +12,17 @@ const PoruaTeaser = () => {
   const ref = useAnimateOnScroll();
 
   return (
-    <section className="relative overflow-hidden py-16 md:py-24 bg-background border-b border-border/10">
-      <div className="w-full px-4 md:px-6 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <section className="relative overflow-hidden py-12 md:py-16 bg-background border-b border-border/40">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* LEFT - Text details and CTA */}
-          <div ref={ref} className="lg:col-span-7 space-y-6 text-left opacity-0 animate-fade-in-up">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-xs font-bold text-blue-800 dark:text-blue-300">
-              <Sparkles className="size-3.5" />
-              <span>{t('poruaTeaser.badge')}</span>
-            </div>
+          <div ref={ref} className="lg:col-span-7 space-y-5 text-left opacity-0 animate-fade-in-up">
+            <span className="text-[11px] font-bold text-primary uppercase tracking-widest">
+              {t('poruaTeaser.badge')}
+            </span>
 
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground tracking-tight leading-tight">
+            <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground tracking-tight leading-tight">
               {t('poruaTeaser.heading').endsWith(':') ? t('poruaTeaser.heading') : `${t('poruaTeaser.heading')}:`}{' '}
               <span className="text-primary">{t('poruaTeaser.heading_highlight')}</span>
             </h2>
@@ -31,16 +31,17 @@ const PoruaTeaser = () => {
               {t('poruaTeaser.desc')}
             </p>
 
-            <div className="pt-2">
-              <Link
-                to="/login?next=/ai-assistant"
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 hover:-translate-y-0.5 transition-all shadow-lg shadow-primary/20"
-                onClick={() => trackEvent('home_ai_teaser_click', 'porua')}
-              >
-                <PoruaLogo iconOnly size={16} className="text-primary-foreground shrink-0" />
-                <span>{t('poruaTeaser.try_free')}</span>
-                <ArrowRight className="size-4" />
-              </Link>
+            <div className="pt-1">
+              <Button asChild className="h-10 px-5 font-semibold rounded">
+                <Link
+                  to="/login?next=/ai-assistant"
+                  onClick={() => trackEvent('home_ai_teaser_click', 'porua')}
+                >
+                  <PoruaLogo iconOnly size={16} className="text-primary-foreground shrink-0 mr-2" />
+                  <span>{t('poruaTeaser.try_free')}</span>
+                  <ArrowRight className="size-4 ml-2" />
+                </Link>
+              </Button>
             </div>
           </div>
 

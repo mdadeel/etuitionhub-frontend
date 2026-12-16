@@ -7,10 +7,8 @@ import api from '../services/api';
 import { getClientConfig } from '../config/clientConfig';
 import LoadingSpinner from '../components/shared/LoadingSpinner';
 import {
-    Banknote,
     ArrowLeft,
     ShieldCheck,
-    Zap,
     Database,
     Send,
     AlertCircle,
@@ -21,12 +19,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
 import SEO from '@/components/shared/SEO';
 
 const PAYMENT_METHODS = [
-    { id: 'bkash_pg', name: 'bKash Gateway', color: 'bg-primary', badge: 'Instant ⚡' },
-    { id: 'sslcommerz', name: 'SSLCommerz (Cards/Internet Banking)', color: 'bg-primary', badge: 'Instant ⚡' },
+    { id: 'bkash_pg', name: 'bKash Gateway', color: 'bg-primary', badge: 'Instant' },
+    { id: 'sslcommerz', name: 'SSLCommerz (Cards/Banking)', color: 'bg-primary', badge: 'Instant' },
     { id: 'bkash', name: 'bKash Manual', color: 'bg-primary', badge: 'Manual' },
     { id: 'nagad', name: 'Nagad Manual', color: 'bg-warning', badge: 'Manual' },
     { id: 'rocket', name: 'Rocket', color: 'bg-secondary', badge: 'Manual' },
@@ -241,15 +238,14 @@ const Checkout = () => {
 
     if (error && !application) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-background p-8 selection:bg-primary/30 selection:text-primary">
-                <div className="max-w-md w-full text-center border border-border p-12 bg-muted/10 relative overflow-hidden">
-                    <div className="absolute top-0 left-0 w-1 h-full bg-destructive"></div>
-                    <AlertCircle size={48} className="text-destructive mx-auto mb-8 opacity-20" />
-                    <p className="text-[11px] font-black uppercase tracking-[0.3em] text-destructive mb-4 italic">{t('checkout.system_alert')}</p>
-                    <h2 className="text-2xl font-black text-foreground tracking-tighter uppercase italic mb-12">{error?.message || error}</h2>
-                    <div className="flex flex-col gap-4">
-                        <Button onClick={() => navigate('/dashboard')} variant="outline" className="h-14 rounded-none border-border font-black uppercase tracking-widest text-[11px]">{t('checkout.return_to_management')}</Button>
-                        <Button onClick={fetchApplication} className="h-14 rounded-none font-black uppercase tracking-widest text-[11px]">{t('checkout.retry_sync')}</Button>
+            <div className="min-h-screen flex items-center justify-center bg-background p-4 sm:p-8 selection:bg-primary/30 selection:text-primary">
+                <div className="max-w-md w-full text-center border border-border rounded-md p-6 sm:p-8 bg-card shadow-sm">
+                    <AlertCircle size={36} className="text-destructive mx-auto mb-4" aria-hidden="true" />
+                    <p className="text-xs font-semibold uppercase tracking-wider text-destructive mb-2">{t('checkout.system_alert')}</p>
+                    <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight mb-6">{error?.message || error}</h2>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                        <Button onClick={() => navigate('/dashboard')} variant="outline" className="flex-1 h-10 rounded-md text-xs font-semibold">{t('checkout.return_to_management')}</Button>
+                        <Button onClick={fetchApplication} className="flex-1 h-10 rounded-md text-xs font-semibold">{t('checkout.retry_sync')}</Button>
                     </div>
                 </div>
             </div>
@@ -257,125 +253,128 @@ const Checkout = () => {
     }
 
     return (
-        <div className="bg-background min-h-screen py-20 px-6 relative overflow-hidden selection:bg-primary/30 selection:text-primary animate-in fade-in duration-700">
+        <div className="bg-background min-h-screen py-8 md:py-12 px-4 md:px-6">
           <SEO title="Checkout | eTuitionBD" noIndex />
-            {/* Background Technical Grid Element */}
-            <div className="absolute inset-0 z-0 opacity-[0.02] pointer-events-none">
-            </div>
 
-            <div className="max-w-5xl mx-auto relative z-10">
-                <header className="mb-16 border-b border-border pb-12 flex flex-col md:flex-row md:items-end justify-between gap-10">
+            <div className="max-w-5xl mx-auto">
+                <header className="mb-8 border-b border-border pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
-                        <div className="flex items-center gap-3 mb-6">
-                            <div className="w-10 h-1 bg-primary"></div>
-                            <span className="text-[11px] font-black uppercase tracking-[0.4em] text-primary">{t('checkout.transaction_infra')}</span>
-                        </div>
-                        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tighter uppercase italic leading-[0.85]">{t('checkout.title')}</h1>
-                        <p className="mt-6 text-[11px] font-black text-muted-foreground uppercase tracking-[0.2em] italic">{t('checkout.subtitle')}</p>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">{t('checkout.transaction_infra')}</span>
+                        <h1 className="text-2xl sm:text-3xl font-heading font-bold text-foreground tracking-tight mt-1">{t('checkout.title')}</h1>
+                        <p className="mt-1 text-xs sm:text-sm text-muted-foreground">{t('checkout.subtitle')}</p>
                     </div>
-                    <Button variant="ghost" onClick={() => navigate(-1)} className="text-[11px] font-black uppercase tracking-[0.3em] h-auto p-0 hover:bg-transparent hover:text-primary group">
-                        <ArrowLeft size={14} className="mr-2 transition-transform group-hover:-translate-x-1" /> {t('checkout.abort')}
+                    <Button variant="ghost" onClick={() => navigate(-1)} className="text-xs font-semibold text-muted-foreground hover:text-foreground h-auto p-0 hover:bg-transparent self-start sm:self-auto">
+                        <ArrowLeft size={14} className="mr-1.5" /> {t('checkout.abort')}
                     </Button>
                 </header>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     {/* Payment Form */}
-                    <div className="lg:col-span-7">
-                        <form onSubmit={handleSubmit} className="space-y-12">
+                    <div className="lg:col-span-7 bg-card border border-border rounded-md p-5 sm:p-6">
+                        <form onSubmit={handleSubmit} className="space-y-6">
                             {/* Payment Method Selection */}
-                            <div className="space-y-6">
-                                <Label className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground ml-1">{t('checkout.payment_protocol')}</Label>
-                                <div className="grid grid-cols-2 gap-4">
-                                    {PAYMENT_METHODS.map(method => (
-                                        <button
-                                            key={method.id}
-                                            type="button"
-                                            onClick={() => { setFormData(prev => ({ ...prev, paymentMethod: method.id })); setDirty(true); }}
-                                            className={`p-6 border rounded-none text-left transition-all relative overflow-hidden group ${formData.paymentMethod === method.id
-                                                ? 'border-primary bg-primary/5'
-                                                : 'border-border bg-background hover:border-primary/30'
-                                                }`}
-                                        >
-                                            <div className="relative z-10 flex items-center gap-4">
-                                                <div className={`size-2 rounded-none ${method.color}`}></div>
-                                                <span className={`text-[11px] font-black uppercase tracking-[0.15em] ${formData.paymentMethod === method.id ? 'text-primary' : 'text-foreground'}`}>
-                                                    {method.name}
-                                                </span>
-                                                {method.badge && (
-                                                    <span className="text-xs bg-muted text-muted-foreground px-2 py-0.5 rounded ml-2">
-                                                        {t('checkout.manual_badge')}
-                                                    </span>
-                                                )}
-                                            </div>
-                                            {formData.paymentMethod === method.id && (
-                                                <div className="absolute bottom-0 right-0 p-1 bg-primary text-primary-foreground">
-                                                    <ShieldCheck size={10} />
+                            <div className="space-y-3">
+                                <Label className="text-xs font-semibold text-foreground">{t('checkout.payment_protocol')}</Label>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    {PAYMENT_METHODS.map(method => {
+                                        const isSelected = formData.paymentMethod === method.id;
+                                        const isInstant = isInstantMethod(method.id);
+                                        return (
+                                            <button
+                                                key={method.id}
+                                                type="button"
+                                                aria-pressed={isSelected}
+                                                onClick={() => { setFormData(prev => ({ ...prev, paymentMethod: method.id })); setDirty(true); }}
+                                                className={`p-3.5 border rounded-md text-left transition-colors ${isSelected
+                                                    ? 'border-primary bg-primary/5 ring-1 ring-primary/20'
+                                                    : 'border-border bg-background hover:border-primary/40'
+                                                    }`}
+                                            >
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <div className="flex items-center gap-2.5 min-w-0">
+                                                        <span className={`size-2.5 rounded-full shrink-0 ${method.color}`} aria-hidden="true" />
+                                                        <span className={`text-xs font-semibold truncate ${isSelected ? 'text-primary' : 'text-foreground'}`}>
+                                                            {method.name}
+                                                        </span>
+                                                    </div>
+                                                    {method.badge && (
+                                                        <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-sm shrink-0 ${isInstant
+                                                            ? 'bg-primary/10 text-primary'
+                                                            : 'bg-muted text-muted-foreground'
+                                                            }`}>
+                                                            {isInstant ? method.badge : t('checkout.manual_badge')}
+                                                        </span>
+                                                    )}
                                                 </div>
-                                            )}
-                                        </button>
-                                    ))}
+                                            </button>
+                                        );
+                                    })}
                                 </div>
                                 {demoMode && isDemoMethod(formData.paymentMethod) && (
-                                    <div className="bg-warning/10 border border-warning/20 rounded-lg p-4">
-                                        <div className="flex items-center gap-2 text-warning">
-                                            <AlertCircle className="size-5" />
-                                            <span className="font-medium">{t('checkout.demo_mode')}</span>
+                                    <div className="bg-warning/10 border border-warning/20 rounded-md p-4">
+                                        <div className="flex items-center gap-2 text-foreground">
+                                            <AlertCircle className="size-4 text-warning shrink-0" aria-hidden="true" />
+                                            <span className="text-xs font-semibold">{t('checkout.demo_mode')}</span>
                                         </div>
-                                        <p className="text-sm text-warning mt-1">
+                                        <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                                             {t('checkout.demo_desc')}
                                         </p>
                                     </div>
                                 )}
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
-                                <div className="space-y-4">
-                                    <Label className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground ml-1">{t('checkout.transaction_hash')}</Label>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                                <div className="space-y-2">
+                                    <Label htmlFor="checkout-tx-id" className="text-xs font-semibold text-foreground">{t('checkout.transaction_hash')}</Label>
                                     <Input
+                                        id="checkout-tx-id"
                                         type="text"
                                         name="transactionId"
                                         value={formData.transactionId}
                                         onChange={handleChange}
-                                        className="h-14 rounded-none border-border bg-muted/20 font-mono text-xs font-bold text-primary focus-visible:ring-primary uppercase tracking-widest"
+                                        className="h-11 rounded-md border-border bg-background font-mono text-xs font-semibold text-foreground focus-visible:ring-primary uppercase tracking-wider tabular-nums"
                                         placeholder={t('checkout.tx_placeholder')}
                                         required={!isInstantMethod(formData.paymentMethod)}
                                     />
                                 </div>
 
-                                <div className="space-y-4">
-                                    <Label className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground ml-1">{t('checkout.origin_phone')}</Label>
+                                <div className="space-y-2">
+                                    <Label htmlFor="checkout-sender-number" className="text-xs font-semibold text-foreground">{t('checkout.origin_phone')}</Label>
                                     <Input
+                                        id="checkout-sender-number"
                                         type="text"
                                         name="senderNumber"
                                         value={formData.senderNumber}
                                         onChange={handleChange}
-                                        className="h-14 rounded-none border-border bg-muted/20 font-bold focus-visible:ring-primary tabular-nums"
+                                        className="h-11 rounded-md border-border bg-background text-sm font-medium focus-visible:ring-primary tabular-nums"
                                         placeholder="01XXXXXXXXX"
                                         required={!isInstantMethod(formData.paymentMethod)}
                                     />
                                 </div>
                             </div>
 
-                            <div className="space-y-4">
-                                <Label className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground ml-1">{t('checkout.additional_params')}</Label>
+                            <div className="space-y-2">
+                                <Label htmlFor="checkout-notes" className="text-xs font-semibold text-foreground">{t('checkout.additional_params')}</Label>
                                 <Textarea
+                                    id="checkout-notes"
                                     name="notes"
                                     value={formData.notes}
                                     onChange={handleChange}
-                                    className="min-h-[120px] rounded-none border-border bg-muted/20 font-medium focus-visible:ring-primary resize-none p-6 text-sm"
+                                    className="min-h-[100px] rounded-md border-border bg-background focus-visible:ring-primary resize-none p-3 text-sm"
                                     placeholder={t('checkout.notes_placeholder')}
                                 />
                             </div>
 
-                            <div className="space-y-4">
-                                <Label className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground ml-1">{t('checkout.screenshot_label')}</Label>
-                                <div className="border border-border rounded-none bg-muted/20 p-6">
-                                    <label className="flex items-center gap-3 cursor-pointer">
-                                        <Upload size={16} className="text-muted-foreground" />
-                                        <span className="text-xs font-bold text-muted-foreground">
+                            <div className="space-y-2">
+                                <Label htmlFor="checkout-screenshot" className="text-xs font-semibold text-foreground">{t('checkout.screenshot_label')}</Label>
+                                <div className="border border-dashed border-border rounded-md bg-muted/20 p-4 sm:p-5 hover:border-primary/40 transition-colors">
+                                    <label htmlFor="checkout-screenshot" className="flex items-center gap-3 cursor-pointer">
+                                        <Upload size={16} className="text-muted-foreground shrink-0" aria-hidden="true" />
+                                        <span className="text-xs font-medium text-muted-foreground truncate">
                                             {screenshotFile ? screenshotFile.name : t('checkout.click_to_upload')}
                                         </span>
                                         <input
+                                            id="checkout-screenshot"
                                             type="file"
                                             accept="image/*"
                                             onChange={handleScreenshotChange}
@@ -384,19 +383,19 @@ const Checkout = () => {
                                     </label>
                                     {screenshotFile && (
                                         <div className="mt-3 flex flex-col gap-2 text-xs">
-                                            <div className="flex items-center gap-2 text-success">
-                                                <CheckCircle2 size={12} />
-                                                <span>{screenshotFile.name} ({(screenshotFile.size / 1024).toFixed(0)} KB)</span>
+                                            <div className="flex items-center gap-2 text-success tabular-nums">
+                                                <CheckCircle2 size={14} className="shrink-0" aria-hidden="true" />
+                                                <span className="truncate">{screenshotFile.name} ({(screenshotFile.size / 1024).toFixed(0)} KB)</span>
                                             </div>
                                             {uploadProgress !== null && (
                                                 <div className="space-y-1">
                                                     <div className="h-1.5 bg-muted rounded-full overflow-hidden">
                                                         <div
-                                                            className="h-full bg-primary rounded-full transition-all duration-300"
+                                                            className="h-full bg-primary rounded-full transition-all duration-200"
                                                             style={{ width: `${uploadProgress}%` }}
                                                         />
                                                     </div>
-                                                    <span className="text-muted-foreground">Uploading… {uploadProgress}%</span>
+                                                    <span className="text-muted-foreground tabular-nums">Uploading… {uploadProgress}%</span>
                                                 </div>
                                             )}
                                         </div>
@@ -404,10 +403,10 @@ const Checkout = () => {
                                 </div>
                             </div>
 
-                            <div className="pt-8 border-t border-border">
-                                <div className="mb-4 p-4 rounded-lg border border-primary/20 bg-primary/5 text-xs text-muted-foreground leading-relaxed">
-                                    <div className="flex items-center gap-2 font-bold text-foreground mb-1">
-                                        <ShieldCheck size={16} className="text-primary" />
+                            <div className="pt-6 border-t border-border space-y-4">
+                                <div className="p-4 rounded-md border border-primary/20 bg-primary/5 text-xs text-muted-foreground leading-relaxed">
+                                    <div className="flex items-center gap-2 font-semibold text-foreground mb-1">
+                                        <ShieldCheck size={16} className="text-primary shrink-0" aria-hidden="true" />
                                         <span>{t('checkout.safepay_guarantee_title')}</span>
                                     </div>
                                     <p>
@@ -420,14 +419,14 @@ const Checkout = () => {
 
                                 <Button
                                     type="submit"
-                                    className="w-full h-16 rounded-none text-[11px] font-black uppercase tracking-[0.3em] shadow-lg flex items-center justify-center gap-3 group/btn"
+                                    className="w-full h-11 sm:h-12 rounded-md text-sm font-semibold flex items-center justify-center gap-2"
                                     disabled={submitting}
                                 >
                                     {submitting ? (
-                                        <div className="size-5 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin"></div>
+                                        <div className="size-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
                                     ) : (
                                         <>
-                                            {t('checkout.submit_btn')} <Send size={18} className="group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+                                            {t('checkout.submit_btn')} <Send size={16} aria-hidden="true" />
                                         </>
                                     )}
                                 </Button>
@@ -437,40 +436,38 @@ const Checkout = () => {
 
                     {/* Summary Sidebar */}
                     <div className="lg:col-span-5">
-                        <div className="bg-background border border-border rounded-none shadow-2xl sticky top-24 overflow-hidden group">
-                            <div className="absolute top-0 right-0 size-32 bg-primary/5 rounded-none -mr-16 -mt-16 rotate-45 transition-transform duration-700 group-hover:scale-110"></div>
-                            
-                            <div className="p-10 border-b border-border bg-muted/10 relative z-10">
-                                <h3 className="text-[11px] font-black uppercase tracking-[0.4em] text-foreground flex items-center gap-3">
-                                    <Database size={14} className="text-primary" /> {t('checkout.yield_summary')}
+                        <div className="bg-card border border-border rounded-md shadow-sm lg:sticky lg:top-24 overflow-hidden">
+                            <div className="p-5 sm:p-6 border-b border-border bg-muted/20">
+                                <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground flex items-center gap-2">
+                                    <Database size={14} className="text-primary shrink-0" aria-hidden="true" /> {t('checkout.yield_summary')}
                                 </h3>
                             </div>
 
-                            <div className="p-10 space-y-8 relative z-10">
-                                <div className="space-y-2">
-                                    <p className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">{t('checkout.specialist_entity')}</p>
-                                    <p className="text-sm font-black text-foreground uppercase tracking-tight italic">{application?.tutorName}</p>
+                            <div className="p-5 sm:p-6 space-y-5">
+                                <div className="space-y-1">
+                                    <p className="text-xs font-medium text-muted-foreground">{t('checkout.specialist_entity')}</p>
+                                    <p className="text-sm font-semibold text-foreground">{application?.tutorName}</p>
                                 </div>
 
-                                <div className="space-y-2">
-                                    <p className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">{t('checkout.reference_node')}</p>
-                                    <p className="text-xs font-mono font-bold text-primary uppercase tracking-widest">#{id?.slice(-12).toUpperCase()}</p>
+                                <div className="space-y-1">
+                                    <p className="text-xs font-medium text-muted-foreground">{t('checkout.reference_node')}</p>
+                                    <p className="text-xs font-mono font-semibold text-primary uppercase tracking-wider tabular-nums">#{id?.slice(-12).toUpperCase()}</p>
                                 </div>
 
-                                <div className="pt-10 border-t border-border">
-                                    <p className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-4">{t('checkout.total_yield')}</p>
-                                    <p className="text-3xl sm:text-5xl font-black text-primary tabular-nums tracking-tighter italic leading-none">
-                                        ৳{application?.expectedSalary}
+                                <div className="pt-5 border-t border-border">
+                                    <p className="text-xs font-medium text-muted-foreground mb-1.5">{t('checkout.total_yield')}</p>
+                                    <p className="text-2xl sm:text-3xl font-bold text-primary tabular-nums tracking-tight leading-none">
+                                        ৳{Number(application?.expectedSalary || 0).toLocaleString()}
                                     </p>
-                                    <p className="text-[11px] font-black text-muted-foreground/50 uppercase tracking-[0.2em] mt-4 italic">{t('checkout.monthly_honorarium')}</p>
+                                    <p className="text-xs text-muted-foreground mt-2">{t('checkout.monthly_honorarium')}</p>
                                 </div>
                             </div>
 
-                            <div className="p-8 bg-primary/5 border-t border-primary/20 flex items-center gap-4 relative z-10">
-                                <div className="size-10 rounded-none bg-primary/10 flex items-center justify-center text-primary">
-                                    <ShieldCheck size={20} />
+                            <div className="p-4 sm:p-5 bg-primary/5 border-t border-border flex items-start gap-3">
+                                <div className="size-8 rounded-md bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                    <ShieldCheck size={16} aria-hidden="true" />
                                 </div>
-                                <p className="text-[11px] font-black text-primary uppercase tracking-[0.2em] leading-relaxed">
+                                <p className="text-xs text-foreground/90 leading-relaxed">
                                     {t('checkout.verification_protocol')}
                                 </p>
                             </div>

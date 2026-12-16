@@ -123,11 +123,11 @@ body {
     --background: 222 47% 6%;
     --foreground: 210 40% 98%;
 
-    /* Soft Navy - #0F172E */
-    --card: 222 47% 8%;
+    /* Soft Navy - elevated card surface */
+    --card: 222 42% 10%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 222 47% 10%;
+    --popover: 222 38% 14%;
     --popover-foreground: 210 40% 98%;
 
     /* Royal Blue Primary */

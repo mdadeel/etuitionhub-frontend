@@ -283,7 +283,7 @@ const TutorDetails = () => {
         </p>
         <Link
           to="/tutors"
-          className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 font-medium"
+          className="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 font-medium"
         >
           {t('tutorDetails.back_to_tutors', 'Back to Tutors')}
         </Link>
@@ -349,7 +349,7 @@ const TutorDetails = () => {
             {/* Left Content Area: 2 Columns */}
             <div className="lg:col-span-2">
               <Tabs defaultValue="credentials" className="space-y-6">
-                <TabsList className="w-full sm:w-auto">
+                <TabsList className="w-full sm:w-auto max-w-full overflow-x-auto justify-start">
                   <TabsTrigger value="credentials">
                     {t('tutorDetails.tab_about', 'About & Credentials')}
                   </TabsTrigger>
@@ -392,7 +392,7 @@ const TutorDetails = () => {
             </div>
 
             {/* Right Sticky Conversion Rail: 1 Column */}
-            <div className="lg:col-span-1">
+            <div className="lg:col-span-1 lg:sticky lg:top-20">
               <TutorConversionSidebar
                 tutor={tutor}
                 user={user}
@@ -490,7 +490,7 @@ const TutorDetails = () => {
                   <button
                     type="submit"
                     disabled={sendingMessage || !messageText.trim()}
-                    className="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-primary/95 disabled:opacity-50 flex items-center gap-2 transition-all shadow-sm cursor-pointer"
+                    className="px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded-xl hover:bg-primary/95 disabled:opacity-50 flex items-center gap-2 transition-all shadow-sm cursor-pointer"
                   >
                     {sendingMessage ? (
                       t('tutorDetails.sending', 'Sending...')
@@ -543,7 +543,7 @@ const TutorDetails = () => {
                 </button>
               </div>
               <div className="space-y-3 text-sm">
-                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold">
+                <div className="flex items-center gap-2 text-success font-semibold">
                   <CheckCircle2 className="size-4.5" />
                   <span>
                     {t('tutorDetails.status_label', 'Status')}:{' '}
@@ -555,7 +555,7 @@ const TutorDetails = () => {
                 {existingRequest.proposedRate && (
                   <div className="flex justify-between text-muted-foreground">
                     <span>{t('tutorDetails.your_proposed_rate', 'Your Proposed Rate')}</span>
-                    <span className="font-semibold text-foreground">
+                    <span className="font-semibold font-mono tabular-nums text-foreground">
                       ৳{existingRequest.proposedRate.toLocaleString()}/mo
                     </span>
                   </div>

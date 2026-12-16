@@ -16,6 +16,13 @@ import {
   RotateCcw,
   GraduationCap,
 } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../contexts/AuthContext";
 import SEO from "@/components/shared/SEO";
@@ -362,18 +369,22 @@ const OrganizationDirectory = () => {
                 <MapPin className="size-3.5 text-primary" />
                 <span>{t("common.division", "Division / Region")}</span>
               </label>
-              <select
-                value={selectedDivision}
-                onChange={(e) => setSelectedDivision(e.target.value)}
-                className="w-full h-10 px-3 bg-background border border-border rounded-xl text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
+              <Select
+                value={selectedDivision || "__all__"}
+                onValueChange={(val) => setSelectedDivision(val === "__all__" ? "" : val)}
               >
-                <option value="">{t("common.all_divisions", "All Divisions")}</option>
-                {BANGLADESH_DIVISIONS.map((div) => (
-                  <option key={div} value={div}>
-                    {div}
-                  </option>
-                ))}
-              </select>
+                <SelectTrigger className="w-full h-10 bg-background border border-border rounded-md text-xs font-semibold text-foreground">
+                  <SelectValue placeholder={t("common.all_divisions", "All Divisions")} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="__all__">{t("common.all_divisions", "All Divisions")}</SelectItem>
+                  {BANGLADESH_DIVISIONS.map((div) => (
+                    <SelectItem key={div} value={div}>
+                      {div}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             {/* Filter 4: Verified Only Toggle */}
@@ -488,17 +499,18 @@ const OrganizationDirectory = () => {
 
                 {/* Styled Sort Dropdown */}
                 <div className="flex items-center shrink-0 w-full sm:w-auto justify-end">
-                  <div className="relative inline-flex items-center">
-                    <ArrowUpDown className="size-3.5 absolute left-3 text-muted-foreground pointer-events-none" />
-                    <select
-                      value={sortBy}
-                      onChange={(e) => setSortBy(e.target.value)}
-                      className="h-9 pl-8 pr-3 bg-background border border-border rounded-xl text-xs font-semibold text-foreground hover:border-border/80 focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer transition-all shadow-xs"
-                    >
-                      <option value="newest">{t("sort.newest_first", "Newest First")}</option>
-                      <option value="popular">{t("sort.most_popular", "Most Popular")}</option>
-                    </select>
-                  </div>
+                  <Select value={sortBy} onValueChange={setSortBy}>
+                    <SelectTrigger className="h-9 min-w-[155px] bg-background border border-border rounded-md text-xs font-semibold text-foreground">
+                      <div className="flex items-center gap-2">
+                        <ArrowUpDown className="size-3.5 text-muted-foreground shrink-0" />
+                        <SelectValue />
+                      </div>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="newest">{t("sort.newest_first", "Newest First")}</SelectItem>
+                      <SelectItem value="popular">{t("sort.most_popular", "Most Popular")}</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
 

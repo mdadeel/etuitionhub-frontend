@@ -58,8 +58,8 @@ const Testimonials = () => {
   const [featured, ...rest] = items;
 
   return (
-    <section className="py-16 md:py-24 bg-background border-t border-border/40">
-      <div className="max-w-6xl mx-auto px-6">
+    <section className="py-12 md:py-16 bg-background border-t border-border/40">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
           <div className="max-w-xl">
             <span className="text-[11px] font-bold text-primary uppercase tracking-widest">{t('testimonials.badge')}</span>

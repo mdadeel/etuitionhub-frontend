@@ -53,10 +53,10 @@ const FeaturedCategories = () => {
 
     return (
         <section className="py-10 md:py-12 bg-background border-b border-border/40">
-            <div className="w-full px-4 md:px-6 lg:px-8">
+            <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
                 {/* Compact header: badge + heading inline, sub on the same line at lg */}
                 <div className="mb-6 flex flex-col gap-1.5 lg:flex-row lg:items-baseline lg:gap-x-3">
-                    <div className="flex items-baseline gap-3">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
                         <span className="text-[11px] font-bold text-primary uppercase tracking-widest">
                             {t('coverageRail.badge')}
                         </span>

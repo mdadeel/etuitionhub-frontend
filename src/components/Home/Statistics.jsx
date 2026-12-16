@@ -25,8 +25,8 @@ const Statistics = () => {
   ];
 
   return (
-    <section className="py-14 md:py-16 bg-muted/20 border-y border-border/40">
-      <div className="w-full px-4 md:px-6 lg:px-8">
+    <section className="py-12 md:py-16 bg-muted/20 border-y border-border/40">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
 
           {/* Caption */}

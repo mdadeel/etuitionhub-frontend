@@ -21,7 +21,6 @@ import FilterSelect from "../components/shared/FilterSelect";
 import SearchEmptyState from "../components/shared/SearchEmptyState";
 import SaveSearchButton from "../components/shared/SaveSearchButton";
 import api from "../services/api";
-import { cn } from "@/lib/utils";
 import SEO from '../components/shared/SEO';
 import { TutorCardGridSkeleton } from "@/components/shared/skeletons";
 import { Button } from "@/components/ui/button";
@@ -62,7 +61,6 @@ const Tutors = () => {
   const debouncedSearch = useDebouncedValue(localSearch, 300);
 
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [compareIds, setCompareIds] = useState([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
 
@@ -145,14 +143,6 @@ const Tutors = () => {
     () => tutors.filter((t) => compareIds.includes(t._id)),
     [compareIds, tutors],
   );
-
-  const handleMainScroll = (e) => {
-    if (e.currentTarget.scrollTop > 20) {
-      setScrolled(true);
-    } else {
-      setScrolled(false);
-    }
-  };
 
   useEffect(() => {
     if (isMobileFiltersOpen) {
@@ -279,7 +269,7 @@ const Tutors = () => {
   }, [selectedCurriculum, selectedSubjects, selectedArea, selectedLanguage, selectedGender, localSearch]);
 
   return (
-    <div className="bg-background text-foreground lg:h-[calc(100vh-4rem)] flex flex-col overflow-hidden">
+    <div className="bg-background text-foreground min-h-screen flex flex-col">
       <SEO
         title={t('tutors.seo_title')}
         description={t('tutors.seo_desc')}
@@ -287,14 +277,7 @@ const Tutors = () => {
       />
       <div className="w-full px-4 md:px-6 lg:px-8 py-6 flex flex-col flex-1 min-h-0">
         {/* Header */}
-        <div
-          className={cn(
-            "transition-all duration-300 ease-in-out overflow-hidden shrink-0",
-            scrolled
-              ? "max-h-0 opacity-0 mb-0 pointer-events-none"
-              : "max-h-[250px] opacity-100 mb-8"
-          )}
-        >
+        <div className="mb-8 shrink-0">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <h1 className="text-2xl font-heading text-foreground tracking-tight leading-none mb-2">
@@ -316,10 +299,10 @@ const Tutors = () => {
                     {t('tutors.available')}
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 pl-3.5">
+                <div className="hidden sm:flex items-center gap-1.5 pl-3.5">
                   <ShieldCheck size={16} className="text-success shrink-0" />
-                  <span className="text-[11px] font-semibold text-foreground tracking-wide">
-                    100% Identity & Degree Vetted
+                  <span className="text-[11px] font-semibold text-foreground tracking-wide whitespace-nowrap">
+                    100% Identity &amp; Degree Vetted
                   </span>
                 </div>
               </div>
@@ -334,7 +317,7 @@ const Tutors = () => {
                   {t('tutors.filters')}
                 </span>
                 {activeFilters.length > 0 && (
-                  <span className="size-4 bg-primary text-white text-[10px] font-bold flex items-center justify-center rounded-full">
+                  <span className="size-4 bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center rounded-full">
                     {activeFilters.length}
                   </span>
                 )}
@@ -357,7 +340,7 @@ const Tutors = () => {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-4 gap-6 flex-1 min-h-0 overflow-hidden">
+        <div className="grid lg:grid-cols-4 gap-6 flex-1 min-h-0 items-start">
 
           {/* Standardized Sidebar Filters */}
           <FacetedFilterSidebar
@@ -454,7 +437,7 @@ const Tutors = () => {
           </FacetedFilterSidebar>
 
           {/* Main Content */}
-          <main onScroll={handleMainScroll} className="lg:col-span-3 relative pb-24 md:pb-0 overflow-y-auto custom-scrollbar pr-1">
+          <div className="lg:col-span-3 relative pb-12">
 
             {/* Active Filter Chips Bar */}
             {activeFilters.length > 0 && (
@@ -488,19 +471,8 @@ const Tutors = () => {
               </div>
             )}
 
-            <div className="md:hidden mb-3 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-              <input
-                type="search"
-                placeholder={t('tutors.search_placeholder')}
-                value={localSearch}
-                onChange={(e) => setLocalSearch(e.target.value)}
-                className="w-full pl-9 pr-4 h-10 rounded-xl text-sm bg-muted border border-border text-foreground focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/10 transition-all"
-              />
-            </div>
-
             {loading && tutors.length === 0 && (
-              <TutorCardGridSkeleton count={9} columns={3} className="gap-4 md:gap-4" />
+              <TutorCardGridSkeleton count={5} columns={1} className="gap-3" />
             )}
 
             {searchQuery && (
@@ -525,7 +497,7 @@ const Tutors = () => {
                 </p>
                 <button
                   onClick={() => { refetch(); }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl text-sm font-medium hover:bg-primary/90 active:scale-[0.98] transition-all shadow-sm"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-medium hover:bg-primary/90 active:scale-[0.98] transition-all shadow-sm"
                 >
                   <RefreshCw size={14} />
                   {t('tutors.try_again')}
@@ -555,7 +527,7 @@ const Tutors = () => {
                   <div className="px-4 pb-6 flex justify-center">
                     <button
                       onClick={handleClear}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl text-sm font-medium hover:bg-primary/90 active:scale-[0.98] transition-all shadow-sm"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-medium hover:bg-primary/90 active:scale-[0.98] transition-all shadow-sm"
                     >
                       <RefreshCw size={14} />
                       {t('tutors.reset_filters')}
@@ -565,11 +537,12 @@ const Tutors = () => {
               </div>
             ) : (
               <div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-4">
+                <div className="space-y-3">
                   {filteredAndSortedTutors.map((tutor) => (
                     <TutorCard
                       key={tutor._id}
                       tutor={tutor}
+                      variant="horizontal"
                       searchQuery={searchQuery}
                       initialIsSaved={savedTutorIds.has(tutor._id)}
                       isCompared={compareIds.includes(tutor._id)}
@@ -587,7 +560,7 @@ const Tutors = () => {
                   <div className="flex justify-center mt-8">
                     <button
                       onClick={() => fetchNextPage()}
-                      className="px-6 py-3 bg-primary text-white font-medium rounded-xl hover:bg-primary/90 active:scale-[0.98] transition-all shadow-md"
+                      className="px-6 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded hover:bg-primary/90 transition-colors"
                     >
                       {t('tutors.load_more')}
                     </button>
@@ -600,7 +573,7 @@ const Tutors = () => {
                 )}
               </div>
             )}
-          </main>
+          </div>
         </div>
       </div>
 
@@ -616,7 +589,7 @@ const Tutors = () => {
                 <p className="text-xs font-semibold text-foreground">
                   {t('tutors.compare_selected', { count: compareIds.length })}
                 </p>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-[11px] text-muted-foreground truncate">
                   {compareTutors.map((t) => t.displayName).join(", ")}
                 </p>
               </div>

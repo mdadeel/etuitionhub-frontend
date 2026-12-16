@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import FilterSelect from "../components/shared/FilterSelect";
 import FacetedFilterSidebar from "../components/shared/FacetedFilterSidebar";
-import { cn } from "@/lib/utils";
 import SEO from '../components/shared/SEO';
 import { TuitionCardGridSkeleton } from "@/components/shared/skeletons";
 
@@ -39,15 +38,6 @@ const Tuitions = () => {
     }
   }, [debouncedSearch, filters.search, updateFilter]);
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  const handleMainScroll = (e) => {
-    if (e.currentTarget.scrollTop > 20) {
-      setScrolled(true);
-    } else {
-      setScrolled(false);
-    }
-  };
 
   const [savedTuitionIds, setSavedTuitionIds] = useState(new Set());
   const { user } = useAuth();
@@ -122,7 +112,7 @@ const Tuitions = () => {
   };
 
   return (
-    <div className="bg-background lg:h-[calc(100vh-4rem)] flex flex-col overflow-hidden">
+    <div className="bg-background min-h-screen flex flex-col">
       <SEO
         title={t('tuitions.seo_title')}
         description={t('tuitions.seo_desc')}
@@ -130,14 +120,7 @@ const Tuitions = () => {
       />
       <div className="w-full px-4 md:px-6 lg:px-8 py-6 flex flex-col flex-1 min-h-0">
         {/* Header */}
-        <div
-          className={cn(
-            "transition-all duration-300 ease-in-out overflow-hidden shrink-0",
-            scrolled
-              ? "max-h-0 opacity-0 mb-0 pointer-events-none"
-              : "max-h-[250px] opacity-100 mb-6"
-          )}
-        >
+        <div className="mb-6 shrink-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="md:block hidden">
               <h1 className="text-xl font-heading text-foreground">
@@ -149,7 +132,7 @@ const Tuitions = () => {
             </div>
             <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto">
               <div className="flex items-center gap-2 px-3 py-1.5 bg-card rounded-xl border border-border">
-                <span className="text-lg font-heading text-foreground">
+                <span className="text-lg font-heading text-foreground tabular-nums">
                   {pagination?.totalItems || 0}
                 </span>
                 <span className="text-xs text-muted-foreground">{t('tuitions.jobs_available')}</span>
@@ -167,7 +150,7 @@ const Tuitions = () => {
                 {(filters.subjects.length > 0 ||
                   filters.classFilter ||
                   filters.locationFilter) && (
-                  <span className="absolute -top-1 -right-1 size-5 bg-primary text-white text-[11px] font-bold flex items-center justify-center rounded-full border border-card shadow-sm">
+                  <span className="absolute -top-1 -right-1 size-5 bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center rounded-full border border-card shadow-sm">
                     {(filters.subjects.length > 0 ? 1 : 0) +
                       (filters.classFilter ? 1 : 0) +
                       (filters.locationFilter ? 1 : 0)}
@@ -192,7 +175,7 @@ const Tuitions = () => {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-4 gap-6 flex-1 min-h-0 overflow-hidden">
+        <div className="grid lg:grid-cols-4 gap-6 flex-1 min-h-0 items-start">
 
           {/* Standardized Sidebar Filters */}
           <FacetedFilterSidebar
@@ -267,10 +250,10 @@ const Tuitions = () => {
                         : [...current, subject];
                       updateFilter("subjects", updated);
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
                       filters.subjects.includes(subject)
                         ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                        : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground border border-border"
+                        : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground border-border"
                     }`}
                   >
                     {subject}
@@ -281,18 +264,7 @@ const Tuitions = () => {
           </FacetedFilterSidebar>
 
           {/* Main Content */}
-          <main onScroll={handleMainScroll} className="lg:col-span-3 overflow-y-auto custom-scrollbar pr-1 relative pb-24 md:pb-0">
-
-            <div className="md:hidden mb-3 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-              <input
-                type="search"
-                placeholder={t('tuitions.search_placeholder')}
-                value={localSearch}
-                onChange={(e) => setLocalSearch(e.target.value)}
-                className="w-full pl-9 pr-4 h-10 rounded-xl text-sm bg-muted border border-border text-foreground focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/10 transition-all"
-              />
-            </div>
+          <div className="lg:col-span-3 relative pb-12">
 
             {loading && tuitions.length === 0 && (
               <TuitionCardGridSkeleton count={6} columns={3} className="gap-3 md:gap-4" />
@@ -308,13 +280,20 @@ const Tuitions = () => {
             )}
 
             {error ? (
-              <div className="py-12 text-center">
-                <h3 className="text-lg font-heading text-destructive mb-2">
+              <div className="py-12 text-center bg-card border border-border rounded-md p-6">
+                <h3 className="text-base font-heading font-semibold text-destructive mb-2">
                   {t('tuitions.error_title')}
                 </h3>
-                <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                  {error?.message || t('tuitions.error_generic')}
+                <p className="text-sm text-muted-foreground max-w-md mx-auto mb-4">
+                  {t('tuitions.error_generic', 'Unable to load tuition posts right now. Please try again.')}
                 </p>
+                <button
+                  type="button"
+                  onClick={() => window.location.reload()}
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded text-xs font-semibold hover:bg-primary/90 transition-colors"
+                >
+                  {t('tutors.try_again', 'Try again')}
+                </button>
               </div>
             ) : tuitions.length === 0 && !loading ? (
               <div className="bg-card border border-border rounded-xl">
@@ -337,7 +316,7 @@ const Tuitions = () => {
                   <div className="px-4 pb-6 flex justify-center">
                     <button
                       onClick={handleClearAll}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl text-sm font-medium hover:bg-primary/90 active:scale-[0.98] transition-all shadow-sm"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-medium hover:bg-primary/90 active:scale-[0.98] transition-all shadow-sm"
                     >
                       <RefreshCw size={14} />
                       {t('tuitions.reset_filters')}
@@ -347,11 +326,12 @@ const Tuitions = () => {
               </div>
             ) : (
               <div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {tuitions.map((tuition) => (
                     <TuitionCard
                       key={tuition._id}
                       tuition={tuition}
+                      variant="compact"
                       searchQuery={filters.search}
                       initialIsSaved={savedTuitionIds.has(tuition._id)}
                     />
@@ -367,7 +347,7 @@ const Tuitions = () => {
                   <div className="flex justify-center mt-8">
                     <button
                       onClick={() => setPage((prev) => prev + 1)}
-                      className="px-6 py-3 bg-primary text-white font-medium rounded-xl hover:bg-primary/90 active:scale-[0.98] transition-all shadow-md"
+                      className="px-6 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded hover:bg-primary/90 transition-colors"
                     >
                       {t('tuitions.load_more')}
                     </button>
@@ -380,7 +360,7 @@ const Tuitions = () => {
                 )}
               </div>
             )}
-          </main>
+          </div>
         </div>
       </div>
     </div>

@@ -22,51 +22,45 @@ const PopularTutors = () => {
     const loading = isLoading;
 
     return (
-        <section className="py-16 bg-card relative overflow-hidden">
-            <div className="w-full px-4 md:px-6 lg:px-8 relative z-10">
-                <div className="flex items-center justify-between mb-8">
+        <section className="py-10 md:py-12 bg-background border-b border-border/50">
+            <div className="w-full max-w-[1920px] mx-auto px-4 md:px-8 lg:px-12">
+                <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
                     <div>
-                        <div className="flex items-center gap-2 mb-2">
-                            <div className="w-5 h-1 bg-primary rounded-full" />
-                            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t('popularTutors.badge')}</span>
-                        </div>
-                        <h2 className="text-2xl font-heading font-bold tracking-tight text-foreground">{t('popularTutors.heading')}</h2>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">{t('popularTutors.badge')}</span>
+                        <h2 className="text-xl sm:text-2xl font-heading font-bold tracking-tight text-foreground mt-1">{t('popularTutors.heading')}</h2>
                     </div>
-                    <Link to="/tutors" className="text-sm text-primary font-medium hover:underline">
-                        {t('popularTutors.view_all')} →
-                    </Link>
+                    <div className="flex items-center gap-3">
+                        <Link
+                            to="/tutors?gender=female"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-card text-xs font-medium text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
+                        >
+                            <Venus className="size-3.5" />
+                            <span>{t('common.female_tutors')}</span>
+                        </Link>
+                        <Link to="/tutors" className="text-xs sm:text-sm text-primary font-semibold hover:underline whitespace-nowrap">
+                            {t('popularTutors.view_all')} →
+                        </Link>
+                    </div>
                 </div>
 
                 {loading && (
-                    <TutorCardGridSkeleton count={4} />
+                    <TutorCardGridSkeleton count={3} />
                 )}
 
                 {!loading && tutors.length > 0 && (
-                    <>
-                        <div className="flex items-center gap-3 mb-4">
-                            <Link
-                                to="/tutors?gender=female"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border/60 bg-background/80 text-xs font-medium text-muted-foreground hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all"
-                            >
-                                <Venus className="size-3.5" />
-                                <span>{t('common.female_tutors')}</span>
-                            </Link>
-                        </div>
-                        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
-                            {tutors.map((tutor) => (
-                                <TutorCard key={tutor._id || tutor.id} tutor={tutor} />
-                            ))}
-                        </div>
-                    </>
+                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
+                        {tutors.slice(0, 4).map((tutor) => (
+                            <TutorCard key={tutor._id || tutor.id} tutor={tutor} variant="horizontal" />
+                        ))}
+                    </div>
                 )}
 
                 {!loading && tutors.length === 0 && (
-                    <div className="text-center py-12 bg-background rounded border border-dashed">
-                        <p className="text-muted-foreground">{t('common.no_results')}</p>
+                    <div className="text-center py-10 bg-card rounded-md border border-dashed border-border">
+                        <p className="text-sm text-muted-foreground">{t('common.no_results')}</p>
                     </div>
                 )}
             </div>
-
         </section>
     );
 };

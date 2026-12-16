@@ -42,10 +42,10 @@ const HowItWorks = () => {
     const { t } = useTranslation();
 
     return (
-        <section className="py-16 md:py-24 bg-background border-b border-border/40">
-            <div className="w-full px-4 md:px-6 lg:px-8">
+        <section className="py-12 md:py-16 bg-background border-b border-border/40">
+            <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8">
                 {/* Header */}
-                <div className="mb-12 md:mb-16 max-w-2xl">
+                <div className="mb-10 md:mb-12 max-w-2xl">
                     <span className="text-[11px] font-bold text-primary uppercase tracking-widest">
                         {t('howItWorks.badge')}
                     </span>
@@ -58,7 +58,7 @@ const HowItWorks = () => {
                 </div>
 
                 {/* Timeline rail */}
-                <ol className="relative grid md:grid-cols-4 gap-10 md:gap-6">
+                <ol className="relative grid md:grid-cols-4 gap-8 md:gap-6">
                     {/* Connecting line (desktop) */}
                     <div
                         aria-hidden="true"
@@ -67,7 +67,7 @@ const HowItWorks = () => {
 
                     {STEPS.map(({ icon: Icon, num, titleKey, descKey, cta }) => (
                         <li key={num} className="relative">
-                            <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-0">
+                            <div className="flex items-start gap-4 md:flex-col md:items-start md:gap-0">
                                 {/* Number + icon node */}
                                 <div className="relative shrink-0">
                                     <div className="size-[52px] rounded-lg border border-border bg-card flex items-center justify-center text-primary relative z-10">

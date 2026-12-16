@@ -48,7 +48,7 @@ const FacetedFilterSidebar = ({
   return (
     <aside
       className={cn(
-        "lg:col-span-1 h-full",
+        "lg:col-span-1 h-full lg:sticky lg:top-20",
         "fixed inset-0 z-[110] bg-black/60 lg:relative lg:inset-auto lg:z-auto lg:bg-transparent transition-opacity duration-200",
         isOpen
           ? "opacity-100 pointer-events-auto"
@@ -66,7 +66,7 @@ const FacetedFilterSidebar = ({
     >
       <div
         className={cn(
-          "bg-card w-full max-w-none h-[88dvh] max-h-[88dvh] absolute bottom-0 lg:h-full lg:max-h-none p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] lg:p-4 lg:rounded-xl lg:border lg:border-border lg:w-full lg:shadow-xs transition-transform duration-300 rounded-t-2xl lg:rounded-xl overflow-hidden lg:overflow-y-auto custom-scrollbar flex flex-col justify-between",
+          "bg-card w-full max-w-none h-[88dvh] max-h-[88dvh] absolute bottom-0 lg:h-full lg:max-h-none p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] lg:p-4 lg:rounded-md lg:border lg:border-border lg:w-full transition-transform duration-200 rounded-t-xl lg:rounded-md overflow-hidden lg:overflow-y-auto custom-scrollbar flex flex-col justify-between",
           isOpen
             ? "translate-y-0"
             : "translate-y-full lg:translate-y-0"

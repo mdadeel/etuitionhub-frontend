@@ -15,6 +15,7 @@ const FilterSelect = ({
     searchable = false,
     async: isAsync = false,
     loadOptions,
+    borderless = false,
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [isUpward, setIsUpUpward] = useState(false);
@@ -163,10 +164,18 @@ const FilterSelect = ({
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
                 className={cn(
-                    'w-full flex items-center justify-between gap-2 h-10 px-3 bg-card border rounded-xl text-sm transition-all',
-                    isNonDefault
-                        ? 'border-primary/50 bg-primary/5 text-primary font-bold shadow-2xs ring-1 ring-primary/20'
-                        : 'border-border text-muted-foreground hover:border-primary/30'
+                    'w-full flex items-center justify-between gap-2 text-sm transition-colors',
+                    borderless
+                        ? cn(
+                            'h-8 px-0 bg-transparent border-0 rounded-none focus-visible:outline-none',
+                            isNonDefault ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-foreground'
+                        )
+                        : cn(
+                            'h-10 px-3 bg-card border rounded-md',
+                            isNonDefault
+                                ? 'border-primary/50 bg-primary/5 text-primary font-bold ring-1 ring-primary/20'
+                                : 'border-border text-muted-foreground hover:border-primary/30'
+                        )
                 )}
             >
                 <div className="flex items-center gap-2 min-w-0">

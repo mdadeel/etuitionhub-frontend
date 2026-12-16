@@ -9,7 +9,7 @@ import { useAuthUser } from "@/contexts/AuthContext";
 import LoginRequiredModal from "./LoginRequiredModal";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
-const TuitionCard = ({ tuition, className, searchQuery = "", initialIsSaved = null, onRequestTutor }) => {
+const TuitionCard = ({ tuition, className, searchQuery = "", initialIsSaved = null, onRequestTutor, variant = "card" }) => {
   const navigate = useNavigate();
   const { user } = useAuthUser();
   const [isSaved, setIsSaved] = useState(initialIsSaved === true);
@@ -61,10 +61,70 @@ const TuitionCard = ({ tuition, className, searchQuery = "", initialIsSaved = nu
     tuition.medium ? `${tuition.medium} Medium` : null,
   ].filter(Boolean).join(" · ") || "Academic Tuition";
 
+  if (variant === "compact") {
+    return (
+      <>
+        <div
+          className={`group bg-card border border-border rounded-md p-4 flex items-start justify-between gap-3 hover:border-primary/40 transition-colors cursor-pointer relative ${className || ""}`}
+          onClick={handleViewDetails}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              handleViewDetails(e);
+            }
+          }}
+          role="button"
+          tabIndex={0}
+        >
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+              <span className="px-2 py-0.5 rounded bg-muted font-semibold text-foreground shrink-0">
+                {tuition.class_name || tuition.qualification || "Academic"}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                {tuition.medium && (
+                  <span>{tuition.medium} Medium</span>
+                )}
+                {tuition.medium && tuition.mode && (
+                  <span aria-hidden="true">·</span>
+                )}
+                {tuition.mode && (
+                  <span className="capitalize">{tuition.mode}</span>
+                )}
+              </span>
+            </div>
+            <h3 className="font-semibold text-sm text-foreground mt-1.5 truncate group-hover:text-primary transition-colors">
+              <Highlight text={tuition.subject} query={searchQuery} />
+            </h3>
+            <p className="text-xs text-muted-foreground mt-1 truncate">
+              <Highlight text={(tuition.location || "Dhaka").split(",")[0]} query={searchQuery} />
+              {" · "}
+              {formatRelativeTime(tuition.createdAt) || "Recent"}
+            </p>
+          </div>
+          <div className="text-right shrink-0 flex flex-col items-end justify-between gap-2">
+            <div className="font-mono tabular-nums font-bold text-sm text-foreground">
+              ৳{tuition.salary ? tuition.salary.toLocaleString() : 'Negotiable'}
+              {tuition.salary && <span className="text-[11px] font-normal text-muted-foreground">/mo</span>}
+            </div>
+            <button
+              type="button"
+              data-action="request-tutor"
+              className="px-3 py-1 rounded border border-primary text-primary text-xs font-semibold hover:bg-primary/10 transition-colors"
+              onClick={handleRequestClick}
+            >
+              Apply
+            </button>
+          </div>
+        </div>
+        <LoginRequiredModal open={showLoginModal} onOpenChange={setShowLoginModal} action="save tuitions" />
+      </>
+    );
+  }
+
   return (
     <>
     <div
-      className={`group flex flex-col p-3.5 sm:p-5 bg-card border border-border/80 rounded-lg hover:border-primary/30 transition-all duration-300 cursor-pointer relative ${className}`}
+      className={`group flex flex-col p-3.5 sm:p-5 bg-card border border-border rounded-md hover:border-primary/40 transition-colors duration-150 cursor-pointer relative ${className}`}
       onClick={handleViewDetails}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -148,7 +208,7 @@ const TuitionCard = ({ tuition, className, searchQuery = "", initialIsSaved = nu
 
       <div className="flex items-center justify-between mt-auto pt-3 sm:pt-4 border-t border-border">
         <div className="flex items-baseline gap-1">
-          <span className="text-base sm:text-lg md:text-xl font-bold text-foreground tracking-tight">
+          <span className="text-base sm:text-lg md:text-xl font-bold font-mono tabular-nums text-foreground tracking-tight">
             ৳{tuition.salary ? tuition.salary.toLocaleString() : 'Negotiable'}
           </span>
           <span className="text-[10px] sm:text-xs text-muted-foreground font-medium">/mo</span>
@@ -156,7 +216,7 @@ const TuitionCard = ({ tuition, className, searchQuery = "", initialIsSaved = nu
         <button
           type="button"
           data-action="request-tutor"
-          className="flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg sm:rounded-xl transition-all active:scale-95 group/btn shadow-sm hover:shadow-glow-blue hover:-translate-y-0.5 duration-300"
+          className="flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-primary-foreground bg-primary hover:bg-primary/90 rounded transition-colors duration-150 group/btn"
           onClick={handleRequestClick}
         >
           View

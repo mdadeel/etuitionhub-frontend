@@ -17,8 +17,8 @@ const SafetyPayments = () => {
     const methods = ['bKash', 'Nagad', 'Rocket', t('safetyPayments.bank_transfer')];
 
     return (
-        <section className="py-16 md:py-24 bg-muted/20 border-y border-border/40 overflow-hidden">
-            <div className="w-full px-4 md:px-6 lg:px-8">
+        <section className="py-12 md:py-16 bg-muted/20 border-y border-border/40 overflow-hidden">
+            <div className="w-full max-w-[1920px] mx-auto px-4 md:px-8 lg:px-12">
                 <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
                     {/* LEFT — copy + payment rails */}

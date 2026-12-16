@@ -172,7 +172,7 @@ const Navbar = () => {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-200 w-full h-16 bg-background/95 border-b border-border/80",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-200 w-full h-16 bg-card border-b border-border",
         isScrolled ? "shadow-sm shadow-black/5" : ""
       )}
     >

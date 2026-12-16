@@ -10,7 +10,7 @@ const DISTRICTS = [
 /**
  * Location filter with district selection.
  */
-const LocationFilter = ({ value, onChange, className }) => {
+const LocationFilter = ({ value, onChange, className, borderless = false }) => {
   return (
     <FilterSelect
       value={value}
@@ -21,6 +21,7 @@ const LocationFilter = ({ value, onChange, className }) => {
       icon={MapPin}
       className={className}
       searchable={true}
+      borderless={borderless}
     />
   );
 };

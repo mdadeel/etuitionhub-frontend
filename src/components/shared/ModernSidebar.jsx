@@ -329,7 +329,7 @@ const ModernSidebar = ({ className, isMobile = false, onCloseMobile }) => {
               Dashboard
             </p>
           )}
-          <div className="space-y-0.5">
+          <div className="space-y-0">
             {dashboardItems.map((item) => (
               <NavItem
                 key={item.path}
