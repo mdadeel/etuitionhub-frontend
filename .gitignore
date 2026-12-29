@@ -21,6 +21,8 @@ coverage
 .env.test.local
 .env.production
 .env.production.local
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*
@@ -47,6 +49,8 @@ src/components/chat/MessageBubble.jsx.backup
 src/components/chat/ChatInputBar.jsx.backup
 .vercel
 test-results/
+playwright-report/
+blob-report/
 dashboard-audit-report.md
 design.md
 design.html

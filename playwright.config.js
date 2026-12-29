@@ -16,12 +16,15 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
   ],
-  webServer: [
-    {
-      command: 'npx vite --port 5174 --host',
-      url: 'http://localhost:5174',
-      reuseExistingServer: true,
-      timeout: 60_000,
-    },
-  ],
+  // Only start a local dev server when no external target is given.
+  webServer: process.env.E2E_BASE_URL
+    ? undefined
+    : [
+        {
+          command: 'npx vite --port 5174 --host',
+          url: 'http://localhost:5174',
+          reuseExistingServer: true,
+          timeout: 60_000,
+        },
+      ],
 });
