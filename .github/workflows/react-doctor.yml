@@ -4,10 +4,11 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
+# Runs the react-doctor CLI pinned by package-lock.json instead of the
+# third-party action from a mutable branch, so the job needs read access only.
+# Findings are reported as GitHub Actions annotations on the PR.
 permissions:
   contents: read
-  pull-requests: write
-  issues: write
 
 concurrency:
   group: react-doctor-${{ github.event.pull_request.number || github.ref }}
@@ -17,5 +18,10 @@ jobs:
   react-doctor:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: millionco/react-doctor@main
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - run: npm ci
+      - run: npx --no-install react-doctor . --yes --annotations --no-telemetry

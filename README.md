@@ -2,10 +2,9 @@
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-[![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
 [![Socket.IO](https://img.shields.io/badge/Socket.IO-4-010101?style=flat-square&logo=socket.io)](https://socket.io/)
-[![Firebase](https://img.shields.io/badge/Firebase-12-FFCA28?style=flat-square&logo=firebase)](https://firebase.google.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-0055FF?style=flat-square&logo=framer)](https://www.framer.com/motion/)
+[![Firebase](https://img.shields.io/badge/Firebase-13-FFCA28?style=flat-square&logo=firebase)](https://firebase.google.com/)
 [![License](https://img.shields.io/badge/License-ISC-blue?style=flat-square)](LICENSE)
 
 Tuition marketplace for Bangladesh. Connects students with verified tutors across all curricula (Bangla, English, Cambridge, IB).
@@ -49,7 +48,7 @@ Tuition marketplace for Bangladesh. Connects students with verified tutors acros
 | `/dashboard/tuitions` | **Tuitions** | Approve/reject/manage posts (admin) |
 | `/dashboard/verifications` | **Verifications** | Review tutor documents (admin) |
 | `/dashboard/settings` | **Settings** | Platform settings (admin) |
-| `/checkout/:id` | **Checkout** | Multi-method payment (bKash, Nagad, Rocket, Bank) — see payment.md |
+| `/checkout/:id` | **Checkout** | Multi-method payment (bKash, Nagad, Rocket, Bank) |
 | `/session/:id` | **Session Room** | WebRTC video/audio calls with simple-peer, text chat |
 | `/payment-success` | **Payment Success** | Payment confirmation |
 
@@ -86,7 +85,6 @@ Socket.IO-powered messaging system:
 - **bKash / Nagad / Rocket**: Manual transaction ID entry with admin verification
 - **Bank Transfer**: Manual verification flow
 - **Admin verification queue**: Review, approve, or reject payments
-- See `payment.md` for the full manual-payment flow
 
 ### Avatars
 
@@ -103,9 +101,9 @@ DiceBear pixel art avatars generated from user email/name as fallback when no ph
 
 Tutors upload documents (NID, certificates) to Firebase Storage. Admin reviews and issues verification status: `unverified` → `pending_review` → `verified_basic` → `verified_premium`.
 
-### Onboarding Tour
+### Onboarding Checklist
 
-Guided 5-step `react-joyride` tour for first-time logged-in users. Highlights dashboard navigation, search, profile settings. Completion status persisted to backend.
+Student and tutor dashboards show an onboarding checklist (`src/components/Dashboard/widgets/OnboardingChecklist.jsx`) that guides first-time users through profile, verification and booking steps.
 
 ### Video Sessions
 
@@ -126,7 +124,7 @@ i18n foundation with English and Bengali translations (expandable via JSON local
 - **Colors**: Primary `#2563EB`, dark mode `#081225`, light mode `#F5F7FA`
 - **Components**: Radix primitives + shadcn/ui customized with CSS custom properties
 - **Dark mode**: Class-based toggle, persisted to localStorage, respects system preference
-- **Animations**: Framer Motion, GSAP, AOS, react-countup
+- **Animations**: Tailwind transitions and `tailwindcss-animate`
 - **AppleUI**: Alternative sharp-edged design system (AppleCard, AppleButton, AppleBadge)
 
 ## Tech Stack
@@ -134,34 +132,92 @@ i18n foundation with English and Bengali translations (expandable via JSON local
 | Category | Libraries |
 |----------|-----------|
 | **Core** | React 19, React Router 7, react-helmet-async |
-| **Build** | Vite 7, PostCSS |
-| **Styling** | Tailwind 3, clsx, tailwind-merge, class-variance-authority, daisyui |
-| **Components** | Radix UI (Select, Dialog, Avatar, Label, Slot, Separator), shadcn |
-| **Icons** | lucide-react, react-icons |
-| **Auth** | Firebase 12 (Auth + Storage), js-cookie |
+| **Build** | Vite 8 (Rolldown), @vitejs/plugin-react, vite-plugin-node-polyfills, PostCSS |
+| **Data & state** | TanStack Query 5, Zustand 5, axios |
+| **Styling** | Tailwind 3, tailwindcss-animate, clsx, tailwind-merge, class-variance-authority |
+| **Components** | Radix UI primitives (`@radix-ui/react-*`), shadcn-style components in `src/components/ui` |
+| **Icons** | lucide-react |
+| **Auth** | Firebase 13 (Auth), config fetched at runtime from `GET /api/config`; cookie sessions via the backend |
 | **Real-time** | socket.io-client |
-| **Payments** | Manual bKash/Nagad (see payment.md) |
+| **Payments** | Manual bKash / Nagad / Rocket / bank transfer with admin verification |
 | **Video** | simple-peer (WebRTC) |
-| **Animations** | framer-motion, GSAP, AOS, react-countup |
 | **Forms** | react-hook-form |
 | **Charts** | recharts |
-| **Alerts** | react-hot-toast, sweetalert2 |
-| **Tour** | react-joyride |
-| **Ratings** | @smastrom/react-rating |
+| **Markdown & code** | react-markdown, remark-gfm, rehype-raw, rehype-sanitize, shiki, KaTeX (react-katex) |
+| **Alerts** | react-hot-toast |
 | **PWA** | vite-plugin-pwa (Workbox) |
-| **i18n** | i18next, react-i18next |
+| **i18n** | i18next, react-i18next (English, Bangla) |
+| **Testing** | Vitest 4, Testing Library, jsdom; Playwright (e2e) |
 
 ## Setup & Testing
 
 ```bash
-# Requires Node.js 20.19+ or 24+
-npm install
+# Requires Node.js 22.12+ (see .nvmrc; Node 20 is end of life)
+nvm use        # optional, picks up .nvmrc
+npm ci         # install exactly what package-lock.json lists
 
-npm run dev    # Starts Vite dev server (http://localhost:5173)
-npm run build  # Production build (PWA + Rollup chunks)
-npm run lint   # ESLint code style check
-npm test       # Vitest unit & integration test suite (172 tests)
+npm run dev      # Vite dev server (http://localhost:5173); expects the backend on http://localhost:5000
+npm run build    # Production build (PWA service worker + vendor chunks) into dist/
+npm run preview  # Serve the production build locally
+npm run lint     # ESLint (design-system rules are warnings, real problems are errors)
+npm test         # Vitest unit and component tests (src/**/*.test.{js,jsx})
+npm run test:watch
+npm run doctor   # react-doctor health report (same CLI version as CI)
 ```
+
+## Developer Guide
+
+### Project structure
+
+| Path | Contents |
+|------|----------|
+| `src/pages/` | Route-level pages (lazy-loaded in `src/App.jsx` and `src/routes/`) |
+| `src/components/ui/` | Design-system primitives (buttons, dialogs, badges, tabs) |
+| `src/components/shared/` | App-wide pieces (Navbar, SEO, route guards, error boundaries) |
+| `src/components/<Feature>/` | Feature components (Dashboard, AiAssistant, TutorProfile, Organizations, ...) |
+| `src/hooks/`, `src/hooks/queries/` | Custom hooks and TanStack Query hooks |
+| `src/lib/` | Pure, framework-free logic (best place for unit tests) |
+| `src/services/` | API clients: `api.js` (axios instance with CSRF header, refresh queue and Firebase re-auth), `aiService.js` |
+| `src/contexts/` | React contexts (`AuthContext` exposes `useAuthUser`, `useAuthActions` and the legacy `useAuth`) |
+| `src/config/` | Backend URL (`api.js`) and runtime client config (`clientConfig.js`) |
+| `src/locales/` | i18n strings (`en.json`, `bn.json`) |
+| `e2e/` | Playwright specs |
+
+Import alias: `@/` maps to `src/` (see `vite.config.js` and `jsconfig.json`).
+
+### Tests
+
+- Unit and component tests live next to the code in `__tests__/` folders and run with `npm test`.
+- Mock network access with `vi.mock` or a fake axios adapter (see `src/services/__tests__/api.test.js`); tests must not call real services.
+- Prefer testing pure logic in `src/lib/` and behaviour through Testing Library queries rather than implementation details.
+
+### End-to-end tests
+
+`e2e/login.spec.js` signs in with a dedicated test account. Credentials are never committed; they are read from environment variables (see `.env.example`):
+
+| Variable | Purpose |
+|----------|---------|
+| `E2E_BASE_URL` | Site under test. When unset, Playwright starts a local Vite server on port 5174. |
+| `E2E_EMAIL` | Test-account email (GitHub Actions secret `E2E_EMAIL`) |
+| `E2E_PASSWORD` | Test-account password (GitHub Actions secret `E2E_PASSWORD`) |
+
+The login test is skipped when either credential is missing.
+
+```bash
+npx playwright install chromium
+E2E_BASE_URL=http://localhost:4173 E2E_EMAIL=... E2E_PASSWORD=... npm run test:e2e
+```
+
+### Continuous integration
+
+| Workflow | Trigger | What it does |
+|----------|---------|--------------|
+| `test.yml` | push to `master`/`main`, PRs | Lint and unit tests; e2e login test against the deployed site |
+| `deploy.yml` | push to `master`/`main`, PRs, manual | Lint, test, build, `npm audit`; then Vercel CLI deploy to staging (push) or production (manual, environment approval) |
+| `secret-scan.yml` | every push and PR | gitleaks over the full history |
+| `react-doctor.yml` | PRs | react-doctor (version pinned by the lockfile), findings as annotations |
+
+All workflows use read-only `GITHUB_TOKEN` permissions and the Node version in `.nvmrc`. Dependabot (`.github/dependabot.yml`) opens weekly, grouped updates for npm packages and GitHub Actions.
 
 ### Component Architecture
 
@@ -205,10 +261,11 @@ Backend-side variables that feed `/api/config`:
 ## Deployment
 
 - **Vercel:** `etuitionhub-frontend` deploys from `master` via Vercel Git integration (push to master → auto-deploy). Each deployment gets a unique URL plus the stable alias `etuitionhub-frontend.vercel.app`.
+- **GitHub Actions:** `deploy.yml` also builds and deploys with the Vercel CLI (staging on push, production on manual dispatch). Keep only one of the two paths enabled to avoid double deploys.
 - **API wiring:** the frontend hardcodes the backend URL in `src/config/api.js` (dev: `http://localhost:5000`, prod: `https://etuitionhub-backend.vercel.app`). If the backend domain changes, update that file and redeploy.
 
 ### Rollback
 
-- **App revert:** `vercel rollback <deployment-url> --token=$VERCEL_TOKEN` (find the last READY
+- **App revert:** `VERCEL_TOKEN=... vercel rollback <deployment-url>` (find the last READY
   deployment with `vercel ls`), or Vercel dashboard → Deployments → ⋯ → Rollback.
 - **Env changes:** the frontend has no Vercel env vars (all config is served from `GET /api/config`). A rollback is a redeploy of the previous commit, not a data restore.

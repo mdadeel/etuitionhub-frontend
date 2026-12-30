@@ -9,6 +9,7 @@ import { Button } from '../components/ui/button';
 import { Drawer } from '@/components/ui';
 import { useAuth } from '../contexts/AuthContext';
 import SEO from '@/components/shared/SEO';
+import { getMediaErrorMessage } from '@/lib/mediaErrors';
 
 export default function SessionRoom() {
     const { id: bookingId } = useParams();
@@ -125,7 +126,12 @@ export default function SessionRoom() {
 
         const s = socket.current;
 
-        navigator.mediaDevices.getUserMedia({ video: true, audio: true }).then((currentStream) => {
+        // getUserMedia is undefined outside secure contexts, so guard before calling it.
+        const mediaRequest = navigator.mediaDevices?.getUserMedia
+            ? navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+            : Promise.reject(Object.assign(new Error('Media devices unavailable'), { name: 'NotSupportedError' }));
+
+        mediaRequest.then((currentStream) => {
             streamRef.current = currentStream;
             setStream(currentStream);
             if (myVideo.current) {
@@ -153,6 +159,10 @@ export default function SessionRoom() {
             s.on('chat-message', (msg) => {
                 setMessages(prev => [...prev, msg]);
             });
+        }, (err) => {
+            // Rejection handler for the media request only (not for errors in the success path).
+            console.error('SessionRoom: could not access camera/microphone:', err);
+            toast.error(getMediaErrorMessage(err), { id: 'session-media-error', duration: 8000 });
         });
 
         return () => {

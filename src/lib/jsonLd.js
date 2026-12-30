@@ -202,13 +202,20 @@ export function tuitionJobPostingJsonLd(tuition) {
     };
 }
 
+// Characters that could end the <script> element or break parsing when JSON is
+// embedded in HTML. Their \uXXXX escapes decode to the same JSON value.
+const JSON_LD_UNSAFE_CHARS = /[<>&\u2028\u2029]/g;
+const escapeJsonLdChar = (ch) => `\\u${ch.charCodeAt(0).toString(16).padStart(4, "0")}`;
+
 /**
  * Serialize a JSON-LD object to a <script> tag string.
  * Returns an object with safe __html string (never null to prevent TypeError).
+ * `<`, `>`, `&`, U+2028 and U+2029 are escaped so user-supplied text (e.g. a
+ * tutor bio containing "</script>") cannot break out of the script element.
  */
 export function serializeJsonLd(data) {
     if (!data) return { __html: "" };
     return {
-        __html: JSON.stringify(data, null, 2),
+        __html: JSON.stringify(data, null, 2).replace(JSON_LD_UNSAFE_CHARS, escapeJsonLdChar),
     };
 }
